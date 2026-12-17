@@ -40,7 +40,7 @@
     { id: "reedflutes",   name: "Dance of the Reed Flutes",      says: "Reed Flutes",         c: "#8fd66a", cd: "#5aa23a", g: 3.98 },
     { id: "flowers",      name: "Waltz of the Flowers",          says: "Waltz of the Flowers", c: "#c9b8f0", cd: "#9379c9", g: 4.17 },
     { id: "newworld",     name: "New World Symphony, Finale",    says: "New World Symphony",  c: "#7cc8f5", cd: "#3f95c9", g: 0.74 },
-    { id: "largo",        name: "New World Symphony, Largo",     says: "Going Home",          c: "#ffb07a", cd: "#d97a3f", g: 5.0 },
+    { id: "largo",        name: "New World Symphony, Largo",     says: "Going Home",          c: "#ffb07a", cd: "#d97a3f", g: 7 },
     { id: "polonaise",    name: "Heroic Polonaise",              says: "Heroic Polonaise",    c: "#ff8a5c", cd: "#d1602f", g: 1.16 },
     { id: "raindrop",     name: "Raindrop Prelude",              says: "Raindrop Prelude",    c: "#8fa0e0", cd: "#5a6bb0", g: 2.38 },
     { id: "nocturne",     name: "Nocturne in E-flat",            says: "Nocturne",            c: "#5f73c9", cd: "#3a4b96", g: 1.57 }

@@ -95,7 +95,7 @@ Every clip is a real performance: about 20 seconds cut from a recording, left ex
 | goodnight | Mozart, String Quartet No. 19 in C, K. 465, Andante cantabile | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 
 | ncmarch, sugarplum, trepak, reedflutes, flowers | Tchaikovsky, The Nutcracker Suite: March, Dance of the Sugar Plum Fairy, Trepak, Dance of the Reed Flutes, Waltz of the Flowers | DuPage Symphony Orchestra, live at Wentz Concert Hall, 12 December 2010 | Internet Archive, dso20101212 | CC BY-NC-ND 3.0 US |
-| newworld, largo | Dvořák, Symphony No. 9 "From the New World": Finale and Largo | DuPage Symphony Orchestra, live at Wentz Concert Hall, 12 February 2012 | Internet Archive, dso20120212 | CC BY-SA 3.0 US |
+| newworld, largo | Dvořák, Symphony No. 9 "From the New World": Finale, and the Largo from the English horn's entry | DuPage Symphony Orchestra, live at Wentz Concert Hall, 12 February 2012 | Internet Archive, dso20120212 | CC BY-SA 3.0 US |
 | polonaise, raindrop, nocturne | Chopin, Polonaise Op. 53 "Heroic", Prelude Op. 28 No. 15 "Raindrop", Nocturne Op. 9 No. 2 | Musopen | Internet Archive, musopen-chopin | Public domain (CC0) |
 The CC BY-NC-ND recordings (cello, harp, flute and the Nutcracker) may be shared only unchanged, credited, and not for money:
 this app is free and keeps them as unaltered excerpts. The CC BY-SA ones are shared under the same
