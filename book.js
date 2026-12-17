@@ -85,13 +85,12 @@
       scene: STAGE, animals: [ { id: "mountainking", x: 50, y: 62, s: 54, d: 0 } ] },
     { text: "Now everybody plays together. That is an orchestra! Hooray! [italian]", sky: "sky-stage", beat: .7, end: 1,
       scene: STAGE,
-      animals: [ { id: "italian", pic: "harp", x: 14, y: 58, s: 30, d: .2 }, { id: "italian", pic: "cello", x: 30, y: 56, s: 32, d: .5 }, { id: "italian", pic: "piano", x: 60, y: 54, s: 34, d: .1, z: 1 },
-                 { id: "italian", pic: "trumpet", x: 86, y: 56, s: 26, d: .7 }, { id: "italian", pic: "violin", x: 44, y: 76, s: 24, d: .3, z: 4 }, { id: "italian", pic: "flute", x: 74, y: 78, s: 22, d: .9, z: 4 },
-                 { id: "italian", pic: "drum", x: 92, y: 82, s: 22, d: .4, z: 4 } ] }
+      animals: [ { id: "italian", pic: "cello", x: 20, y: 58, s: 38, d: .5 }, { id: "italian", pic: "drum", x: 50, y: 56, s: 32, d: .4 }, { id: "italian", pic: "trumpet", x: 82, y: 56, s: 28, d: .7 },
+                 { id: "italian", pic: "violin", x: 36, y: 78, s: 28, d: .3, z: 4 }, { id: "italian", pic: "flute", x: 66, y: 80, s: 26, d: .9, z: 4 } ] }
   ];
   var BEETHOVEN_PAGES = [
-    { text: "This music is by Beethoven. It starts with four big notes: da-da-da-DUM! [fifth]", sky: "sky-stage", beat: .6,
-      scene: STAGE, animals: [ { id: "fifth", x: 50, y: 60, s: 44, d: 0 }, { id: "fifth", pic: "violin", x: 20, y: 66, s: 30, d: .4 }, { id: "fifth", pic: "cello", x: 80, y: 62, s: 36, d: .7 } ] },
+    { text: "This music is by Beethoven. The violins start it with four big notes: da-da-da-DUM! [fifth]", sky: "sky-stage", beat: .6,
+      scene: STAGE, animals: [ { id: "fifth", pic: "violin", x: 34, y: 62, s: 48, d: 0 }, { id: "fifth", pic: "cello", x: 70, y: 60, s: 52, d: .4 } ] },
     { text: "Piano plays a gentle little dance: step, step, turn around. [menuetto]", sky: "room", beat: 1,
       scene: ROOM + prop("teddy", 86, 86, 12, "z-index:5"), animals: [ { id: "menuetto", x: 60, y: 62, s: 52, d: 0, z: 4 } ] },
     { text: "The moon is up, but Piano is wide awake! Fast, fast, fast! [moonlight]", sky: "sky-night", beat: .35,
@@ -99,27 +98,27 @@
       animals: [ { id: "moonlight", x: 42, y: 64, s: 52, d: 0 } ] },
     { text: "Trumpet stands up tall and plays a big, brave tune! [egmont]", sky: "sky-stage", beat: .6,
       scene: STAGE, animals: [ { id: "egmont", x: 50, y: 60, s: 56, d: 0 } ] },
-    { text: "Violin dances round and round the meadow. Faster, faster! [eroica3]", sky: "sky-day", beat: .4,
+    { text: "Violin and Cello dance round and round the meadow. Faster, faster! [eroica3]", sky: "sky-day", beat: .4,
       scene: prop("sun", 14, 14, 20) + prop("cloud", 62, 12, 16) + DAY_HILLS + prop("tree", 88, 40, 40) + prop("daisy", 20, 90, 9) + prop("flower", 70, 92, 9),
-      animals: [ { id: "eroica3", x: 50, y: 60, s: 58, d: 0 } ] },
+      animals: [ { id: "eroica3", x: 34, y: 62, s: 48, d: 0 }, { id: "eroica3", pic: "cello", x: 70, y: 60, s: 52, d: .4 } ] },
     { text: "Everybody plays together, as big and happy as can be. Hooray! [eroica]", sky: "sky-stage", beat: .7, end: 1,
       scene: STAGE,
-      animals: [ { id: "eroica", pic: "cello", x: 18, y: 58, s: 34, d: .5 }, { id: "eroica", pic: "piano", x: 52, y: 54, s: 36, d: .1, z: 1 }, { id: "eroica", pic: "trumpet", x: 84, y: 56, s: 28, d: .7 },
-                 { id: "eroica", pic: "violin", x: 34, y: 76, s: 26, d: .3, z: 4 }, { id: "eroica", pic: "drum", x: 70, y: 80, s: 26, d: .4, z: 4 } ] }
+      animals: [ { id: "eroica", pic: "cello", x: 20, y: 58, s: 38, d: .5 }, { id: "eroica", pic: "drum", x: 50, y: 56, s: 32, d: .1 }, { id: "eroica", pic: "trumpet", x: 82, y: 56, s: 28, d: .7 },
+                 { id: "eroica", pic: "violin", x: 36, y: 78, s: 28, d: .3, z: 4 }, { id: "eroica", pic: "flute", x: 66, y: 80, s: 26, d: .9, z: 4 } ] }
   ];
   var MOZART_PAGES = [
-    { text: "This music is by Mozart. Violin is in a hurry, hurry, hurry! [figaro]", sky: "sky-day", beat: .45,
+    { text: "This music is by Mozart. Violin and Flute are in a hurry, hurry, hurry! [figaro]", sky: "sky-day", beat: .45,
       scene: prop("sun", 86, 14, 20) + prop("cloud", 28, 12, 16) + DAY_HILLS + prop("house", 14, 40, 30) + prop("tulip", 88, 90, 9),
-      animals: [ { id: "figaro", x: 54, y: 60, s: 56, d: 0 } ] },
+      animals: [ { id: "figaro", x: 44, y: 62, s: 50, d: 0 }, { id: "figaro", pic: "flute", x: 74, y: 60, s: 48, d: .4 } ] },
     { text: "Piano plays a sonata: tinkle, tinkle, up and down the keys. [sonata]", sky: "room", beat: .7,
       scene: ROOM, animals: [ { id: "sonata", x: 60, y: 62, s: 52, d: 0, z: 4 } ] },
     { text: "Flute plays a happy, twirly tune, high and bright. Tweedle-dee! [fluteconcerto]", sky: "sky-day", beat: .5,
       scene: prop("sun", 84, 14, 20) + prop("cloud", 26, 12, 16) + DAY_HILLS + prop("tree", 12, 40, 36) + prop("tulip", 86, 90, 9) + prop("daisy", 70, 92, 8), animals: [ { id: "fluteconcerto", x: 48, y: 60, s: 58, d: 0 } ] },
     { text: "Violin plays quick, quick, quick, and Cello helps. [symphony40]", sky: "sky-stage", beat: .45,
       scene: STAGE + prop("stand", 50, 70, 22), animals: [ { id: "symphony40", x: 28, y: 62, s: 46, d: 0 }, { id: "symphony40", pic: "cello", x: 74, y: 60, s: 50, d: .4 } ] },
-    { text: "At night, Cello plays a little night music for the stars. [nachtmusik]", sky: "sky-night", beat: .6,
+    { text: "At night, Violin and Cello play a little night music for the stars. [nachtmusik]", sky: "sky-night", beat: .6,
       scene: NIGHT_HILLS + prop("moon", 16, 16, 20) + prop("star", 60, 12, 6) + prop("star", 84, 22, 4) + prop("pine", 88, 46, 30),
-      animals: [ { id: "nachtmusik", x: 50, y: 60, s: 58, d: 0 } ] },
+      animals: [ { id: "nachtmusik", pic: "violin", x: 34, y: 62, s: 46, d: 0 }, { id: "nachtmusik", pic: "cello", x: 68, y: 60, s: 52, d: .4 } ] },
     { text: "Night, night. Violin and Cello play a soft, sleepy song for you. Goodnight! [goodnight]", sky: "sky-night", beat: 1.4, end: 1,
       scene: NIGHT_HILLS + prop("moon", 84, 14, 18) + prop("star", 20, 14, 7) + prop("star", 50, 10, 5) + prop("star", 66, 22, 4),
       animals: [ { id: "goodnight", pic: "violin", x: 30, y: 64, s: 46, d: 0 }, { id: "goodnight", x: 68, y: 62, s: 52, d: .5 } ] }
@@ -151,7 +150,7 @@
   var BOOKS = [
     { id: "meet", title: "Meet the Instruments", kind: "Music", cover: ["violin", "trumpet", "drum"], sky: "sky-stage", module: ["#7b4fc9", "#55339a", "#36205f"], pages: MEET_PAGES, grid: [2, 4], flow: "column",
       keys: ["waltz", "spring", "celloprelude", "morning", "march", "harp", "mountainking", "italian"] },
-    { id: "beethoven", title: "Beethoven", kind: "Music", cover: ["drum", "piano", "trumpet"], sky: "sky-stage", module: ["#3a3145", "#241d2c", "#17121d"], pages: BEETHOVEN_PAGES, grid: [2, 3], flow: "column",
+    { id: "beethoven", title: "Beethoven", kind: "Music", cover: ["violin", "piano", "trumpet"], sky: "sky-stage", module: ["#3a3145", "#241d2c", "#17121d"], pages: BEETHOVEN_PAGES, grid: [2, 3], flow: "column",
       keys: ["fifth", "menuetto", "moonlight", "egmont", "eroica3", "eroica"] },
     { id: "mozart", title: "Mozart", kind: "Music", cover: ["violin", "piano", "flute"], sky: "sky-day", module: ["#c8443c", "#952d27", "#5e1b17"], pages: MOZART_PAGES, grid: [2, 3], flow: "column",
       keys: ["figaro", "sonata", "fluteconcerto", "symphony40", "nachtmusik", "goodnight"] },
@@ -459,7 +458,7 @@
     var w = window.innerWidth, h = window.innerHeight, tall = h > w * 1.05, n = ANIMALS.length || 1;
     document.body.classList.toggle("tall", tall);
     // The grid of buttons takes about a third of the screen; pick the column count that gives the biggest buttons.
-    var boxW = tall ? w - 44 : w * .36, boxH = tall ? h * .36 : h - 70 - Math.min(w * .05, 60), best = 0, cols = 1;
+    var boxW = tall ? w - 44 : w * .36, boxH = tall ? h * .36 - 50 : h - 84 - Math.max(44, Math.min(w * .05, 60)), best = 0, cols = 1;   // less the strip above the buttons
     for (var c = 1; c <= n; c++) {
       var rows = Math.ceil(n / c), b = Math.min(boxW / (c * 1.16), boxH / (rows * 1.16));
       if (b > best) { best = b; cols = c; }
