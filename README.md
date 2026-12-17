@@ -1,0 +1,99 @@
+# Music sound book
+
+A web app for the iPad that works like a musical board book: the page on one side, a grid of
+music buttons on the other. Each page meets an instrument, drawn as a character with a face. Pressing
+its button, or the instrument itself, plays a short piece of famous music while the instrument plays
+along, the page sways to the beat and notes float up. Made for 2 and 3 year olds, read aloud by a
+grown-up. A sister app of the animal sound book, built on the same engine.
+
+Four books:
+
+| Book | Pages |
+|---|---|
+| Meet the Instruments | Piano, Violin, Cello, Flute, Trumpet, Harp, Drum, then the whole orchestra |
+| Beethoven | Symphony No. 5, Für Elise, Moonlight Sonata, Egmont, Symphony No. 7, Ode to Joy |
+| Mozart | Figaro, Sonata in C (harpsichord), Turkish March, Symphony No. 40, A Little Night Music, Twinkle Twinkle (marimba) |
+| The Four Seasons (Vivaldi) | Spring, Summer, a summer storm, Autumn, Winter, by the fire |
+
+Each page's words name the instrument and the piece; a small picture in the sentence shows which
+button to press, and that button pulses. When it has been played, stars fly up and the next-page
+arrow pulses. Every button still works at any time.
+
+## Try it on this machine
+
+```sh
+python3 -m http.server 8123    # http://localhost:8123
+```
+
+## Put it on the iPad
+
+GitHub Pages serves the `gh-pages` branch, and `.github/workflows/pages.yml` keeps that branch equal
+to `main`, so a push to `main` is all it takes. The address is
+`https://jklewa.github.io/music-sound-book/`, open to anyone who has it. Open it in Safari on the
+iPad, then Share → Add to Home Screen.
+
+A web page cannot stop the iPad's own gestures (swipe up to go home, the dock, Control Center).
+For toddlers, lock the iPad to the book with **Guided Access**: Settings → Accessibility → Guided
+Access, turn it on and set a passcode; open the book and triple-click the top (or Home) button.
+Triple-click again to leave.
+
+## Made for 2 and 3 year olds
+
+- Music starts the moment a finger lands, however long or sloppy the press.
+- A touch that lands beside an instrument, or between two buttons, counts for the nearest one.
+- Mashing: pressing the piece that is already playing lets it carry on; another piece can only cut
+  in after half a second, and fades the first one out rather than chopping it.
+- Swipes and drags do nothing. Pages turn only with the arrows in the top corners, and only when a
+  short press is let go on one. Turning the page stops the music.
+- Nothing scrolls, zooms, selects text or opens a menu.
+
+## Change the book
+
+The pictures are drawn in `art.js`. Each instrument is a small skeleton of joints with a face: while
+its music plays, its mouth opens with the loudness of the recording, it bounces, and its playing part
+moves (the bow saws, the sticks and mallets beat, the trumpet's bell swells, the harp's strings
+shimmer, the piano's lid lifts). `PLAYS` in `art.js` says which instrument each piece shows.
+
+`book.js` starts with the data: `ALL` (every piece: name, what the bubble says, button colour), one
+list of pages per book (the words with a `[cue]`, the scenery, where each instrument stands; `pic`
+draws a different instrument playing the same piece, for a band), and `BOOKS` (title, cover, its
+buttons, and `icons` when a button should show something other than the instrument). A new piece
+needs an entry in `ALL`, a picture in `PLAYS`, its id in a book's `keys`, `sounds/<id>.mp3` and its
+name in the list in `sw.js`.
+
+Only the open book's music is loaded and decoded; the others are let go, to spare an old iPad's
+memory. Every push to `main` is published as a new version, and an iPad that holds a copy fetches
+it the next time the book is opened with internet, then reloads into it. With no internet it keeps
+using the copy it has.
+
+## The music
+
+Each clip is about 20 seconds: mono, 80 kbps, levelled to the same loudness, faded out at the end.
+
+Five are real orchestral recordings from **Musopen**, which released them into the public domain:
+Beethoven's Symphony No. 5, Mozart's Marriage of Figaro overture and Symphony No. 40, and Grieg's
+Morning Mood and In the Hall of the Mountain King.
+
+The rest were rendered here from **Mutopia Project** editions (MIDI files of public-domain music,
+typeset by volunteers) with FluidSynth and the MuseScore General soundfont (MIT licence), choosing
+the instrument each page shows:
+
+| Clip | Piece | Edition licence |
+|---|---|---|
+| minuet | Bach (attr.), Minuet in G, BWV Anh. 114 (piano) | Public domain |
+| spring, summer, storm, autumn, winter, fireside | Vivaldi, The Four Seasons (Mutopia, anonymous maintainer) | CC BY-SA 3.0 |
+| celloprelude | Bach, Cello Suite No. 1, Prelude, BWV 1007 | Public domain |
+| brandenburg | Bach, Brandenburg Concerto No. 2, third movement (trumpet) | Public domain |
+| canon | Pachelbel, Canon in D (harp and strings; Mutopia, anonymous maintainer) | CC BY 3.0 |
+| elise | Beethoven, Für Elise, WoO 59 | Public domain |
+| moonlight | Beethoven, Moonlight Sonata, Op. 27 No. 2 (Mutopia, Stewart Holmes) | CC BY-SA 2.5 |
+| egmont | Beethoven, Egmont Overture, Op. 84 (ending) | Public domain |
+| seventh | Beethoven, Symphony No. 7, first movement (Vivace) | Public domain |
+| ode | Beethoven, Ode to Joy (strings, horn, flute, cello) | Public domain |
+| sonata | Mozart, Sonata in C, K. 545, first movement (harpsichord; Mutopia, Alejandro Sierra) | CC BY-SA 3.0 |
+| turkish | Mozart, Rondo alla Turca, K. 331 | Public domain |
+| nachtmusik | Mozart, Eine kleine Nachtmusik, K. 525, first movement (strings) | Public domain |
+| twinkle | Mozart, Variations on "Ah vous dirai-je, Maman" (Twinkle, Twinkle), K. 265 (marimba) | Public domain |
+
+The clips rendered from CC BY-SA editions are shared under the same licence. If you share the app,
+keep this section with it.
