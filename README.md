@@ -11,13 +11,13 @@ Four books:
 | Book | Pages |
 |---|---|
 | Meet the Instruments | Piano, Violin, Cello, Flute, Trumpet, Harp, Drum, then the whole orchestra |
-| Beethoven | Symphony No. 5, Für Elise, Moonlight Sonata, Egmont, Symphony No. 7, Ode to Joy |
-| Mozart | Figaro, Sonata in C (harpsichord), Turkish March, Symphony No. 40, A Little Night Music, Twinkle Twinkle (marimba) |
+| Beethoven | Symphony No. 5, Minuet in G, Moonlight Sonata, Egmont, Symphony No. 3 (Scherzo and Finale) |
+| Mozart | Figaro, Sonata in C, The Magic Flute, Symphony No. 40, A Little Night Music, a goodnight string quartet |
 | The Four Seasons (Vivaldi) | Spring, Summer, a summer storm, Autumn, Winter, by the fire |
 
 Each page's words name the instrument and the piece; a small picture in the sentence shows which
 button to press, and that button pulses. When it has been played, stars fly up and the next-page
-arrow pulses. Every button still works at any time.
+arrow pulses. Every button still works at any time. A button for a piece on another page turns to that page and plays it.
 
 ## Try it on this machine
 
@@ -68,32 +68,31 @@ using the copy it has.
 
 ## The music
 
-Each clip is about 20 seconds: mono, 80 kbps, levelled to the same loudness, faded out at the end.
+Every clip is a real performance: about 20 seconds cut from a recording, left exactly as recorded
+(only made mono). The app levels each one (`g` in `ALL`) and fades it in and out as it plays.
 
-Five are real orchestral recordings from **Musopen**, which released them into the public domain:
-Beethoven's Symphony No. 5, Mozart's Marriage of Figaro overture and Symphony No. 40, and Grieg's
-Morning Mood and In the Hall of the Mountain King.
+| Clip | Piece | Performers | Source | Licence |
+|---|---|---|---|---|
+| waltz | Chopin, Waltz Op. 64 No. 1 ("Minute Waltz") | Musopen | Internet Archive, musopen-chopin | Public domain (CC0) |
+| spring, summer, storm, autumn, winter, fireside | Vivaldi, The Four Seasons (Spring I, Summer I and III, Autumn I, Winter I and II) | John Harrison, violin, with the Wichita State University Chamber Players | Free Music Archive | CC BY-SA 3.0 |
+| celloprelude | Bach, Cello Suite No. 3, BWV 1009, Prelude | Colin Carr, cello (Isabella Stewart Gardner Museum) | Free Music Archive | CC BY-NC-ND 3.0 US |
+| morning | Grieg, Peer Gynt: Morning Mood | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| march | Tchaikovsky, Symphony No. 6, third movement (the march) | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| harp | Bach, Italian Concerto, BWV 971, Andante | Catrin Finch, harp (Isabella Stewart Gardner Museum) | Free Music Archive | CC BY-NC-ND 3.0 |
+| mountainking | Grieg, Peer Gynt: In the Hall of the Mountain King | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| italian | Mendelssohn, Symphony No. 4 "Italian", first movement | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| fifth | Beethoven, Symphony No. 5, first movement | Musopen | Internet Archive, SymphonyNo.5 | Public domain |
+| menuetto | Beethoven, Sonata No. 20, Op. 49 No. 2, Tempo di menuetto | Daniel Veesey, piano | Internet Archive | Public domain |
+| moonlight | Beethoven, Moonlight Sonata, third movement | Paul Pitman, piano (Musopen) | Internet Archive | Public domain |
+| egmont | Beethoven, Egmont Overture (ending) | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| eroica3, eroica | Beethoven, Symphony No. 3 "Eroica", Scherzo and the end of the Finale | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| figaro | Mozart, The Marriage of Figaro, overture | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| sonata | Mozart, Sonata in C, K. 545, first movement | Musopen | Internet Archive | Public domain |
+| magicflute | Mozart, The Magic Flute, overture | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| symphony40 | Mozart, Symphony No. 40, first movement | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| nachtmusik | Mozart, Eine kleine Nachtmusik, first movement | Advent Chamber Orchestra | Free Music Archive | CC BY-SA 3.0 |
+| goodnight | Mozart, String Quartet No. 19 in C, K. 465, Andante cantabile | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 
-The rest were rendered here from **Mutopia Project** editions (MIDI files of public-domain music,
-typeset by volunteers) with FluidSynth and the MuseScore General soundfont (MIT licence), choosing
-the instrument each page shows:
-
-| Clip | Piece | Edition licence |
-|---|---|---|
-| minuet | Bach (attr.), Minuet in G, BWV Anh. 114 (piano) | Public domain |
-| spring, summer, storm, autumn, winter, fireside | Vivaldi, The Four Seasons (Mutopia, anonymous maintainer) | CC BY-SA 3.0 |
-| celloprelude | Bach, Cello Suite No. 1, Prelude, BWV 1007 | Public domain |
-| brandenburg | Bach, Brandenburg Concerto No. 2, third movement (trumpet) | Public domain |
-| canon | Pachelbel, Canon in D (harp and strings; Mutopia, anonymous maintainer) | CC BY 3.0 |
-| elise | Beethoven, Für Elise, WoO 59 | Public domain |
-| moonlight | Beethoven, Moonlight Sonata, Op. 27 No. 2 (Mutopia, Stewart Holmes) | CC BY-SA 2.5 |
-| egmont | Beethoven, Egmont Overture, Op. 84 (ending) | Public domain |
-| seventh | Beethoven, Symphony No. 7, first movement (Vivace) | Public domain |
-| ode | Beethoven, Ode to Joy (strings, horn, flute, cello) | Public domain |
-| sonata | Mozart, Sonata in C, K. 545, first movement (harpsichord; Mutopia, Alejandro Sierra) | CC BY-SA 3.0 |
-| turkish | Mozart, Rondo alla Turca, K. 331 | Public domain |
-| nachtmusik | Mozart, Eine kleine Nachtmusik, K. 525, first movement (strings) | Public domain |
-| twinkle | Mozart, Variations on "Ah vous dirai-je, Maman" (Twinkle, Twinkle), K. 265 (marimba) | Public domain |
-
-The clips rendered from CC BY-SA editions are shared under the same licence. If you share the app,
-keep this section with it.
+The CC BY-NC-ND recordings (cello and harp) may be shared only unchanged, credited, and not for money:
+this app is free and keeps them as unaltered excerpts. The CC BY-SA ones are shared under the same
+licence. If you share the app, keep this section with it.

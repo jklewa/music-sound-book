@@ -6,31 +6,34 @@
 
   // c / cd: the button's colour and its shaded side. Every piece of music, in any book: a short
   // excerpt each, loaded only while its book is open (see loadMusic). says: what the bubble shows.
+  // g: how much to turn this recording up or down, so every piece plays at about the same loudness
+  // (the files themselves are left as recorded).
   var ALL = [
-    { id: "minuet",       name: "Minuet",                 says: "Minuet",                 c: "#c9b8f0", cd: "#9379c9" },
-    { id: "spring",       name: "Spring",                 says: "Spring",                 c: "#ff9ac0", cd: "#d4558f" },
-    { id: "celloprelude", name: "Cello Suite",            says: "Cello Suite",            c: "#f2b27a", cd: "#c98344" },
-    { id: "morning",      name: "Morning",                says: "Morning",                c: "#ffe27a", cd: "#d9b23a" },
-    { id: "brandenburg",  name: "Brandenburg Concerto",   says: "Brandenburg Concerto",   c: "#ffc83a", cd: "#d98f00" },
-    { id: "canon",        name: "Canon",                  says: "Canon",                  c: "#8fd0f5", cd: "#4f9ccc" },
-    { id: "mountainking", name: "Hall of the Mountain King", says: "Mountain King",       c: "#ff8a5c", cd: "#d1602f" },
-    { id: "ode",          name: "Ode to Joy",             says: "Ode to Joy",             c: "#ff6b5e", cd: "#c9382c" },
-    { id: "fifth",        name: "Symphony No. 5",         says: "Symphony No. 5",         c: "#ff8a5c", cd: "#d1602f" },
-    { id: "elise",        name: "F\u00fcr Elise",         says: "F\u00fcr Elise",         c: "#c9b8f0", cd: "#9379c9" },
-    { id: "moonlight",    name: "Moonlight Sonata",       says: "Moonlight Sonata",       c: "#5f73c9", cd: "#3a4b96" },
-    { id: "egmont",       name: "Egmont Overture",        says: "Egmont",                 c: "#ffc83a", cd: "#d98f00" },
-    { id: "seventh",      name: "Symphony No. 7",         says: "Symphony No. 7",         c: "#8fd66a", cd: "#5aa23a" },
-    { id: "figaro",       name: "The Marriage of Figaro", says: "Figaro",                 c: "#7cc8f5", cd: "#3f95c9" },
-    { id: "sonata",       name: "Sonata in C",            says: "Sonata in C",            c: "#c9b8f0", cd: "#9379c9" },
-    { id: "turkish",      name: "Turkish March",          says: "Turkish March",          c: "#ff8a5c", cd: "#d1602f" },
-    { id: "symphony40",   name: "Symphony No. 40",        says: "Symphony No. 40",        c: "#f2b27a", cd: "#c98344" },
-    { id: "nachtmusik",   name: "A Little Night Music",   says: "A Little Night Music",   c: "#5f73c9", cd: "#3a4b96" },
-    { id: "twinkle",      name: "Twinkle, Twinkle",       says: "Twinkle, Twinkle",       c: "#ffe27a", cd: "#d9b23a" },
-    { id: "summer",       name: "Summer",                 says: "Summer",                 c: "#ffc83a", cd: "#d98f00" },
-    { id: "storm",        name: "Summer Storm",           says: "Summer Storm",           c: "#8a90a5", cd: "#5d6378" },
-    { id: "autumn",       name: "Autumn",                 says: "Autumn",                 c: "#ef7b2b", cd: "#b9541a" },
-    { id: "winter",       name: "Winter",                 says: "Winter",                 c: "#8fd0f5", cd: "#4f9ccc" },
-    { id: "fireside",     name: "Winter by the Fire",     says: "By the Fire",            c: "#ffa53d", cd: "#cf7410" }
+    { id: "waltz",        name: "Minute Waltz",                says: "Minute Waltz",        c: "#c9b8f0", cd: "#9379c9", g: 1.24 },
+    { id: "spring",       name: "Spring",                      says: "Spring",              c: "#ff9ac0", cd: "#d4558f", g: 1.22 },
+    { id: "celloprelude", name: "Cello Suite No. 3",           says: "Cello Suite",         c: "#f2b27a", cd: "#c98344", g: 1.24 },
+    { id: "morning",      name: "Morning",                     says: "Morning",             c: "#ffe27a", cd: "#d9b23a" },
+    { id: "march",        name: "March from Symphony No. 6",   says: "March",               c: "#ffc83a", cd: "#d98f00", g: 0.87 },
+    { id: "harp",         name: "Italian Concerto",            says: "Italian Concerto",    c: "#8fd0f5", cd: "#4f9ccc", g: 3.73 },
+    { id: "mountainking", name: "Hall of the Mountain King",   says: "Mountain King",       c: "#ff8a5c", cd: "#d1602f" },
+    { id: "italian",      name: "Italian Symphony",            says: "Italian Symphony",    c: "#ff6b5e", cd: "#c9382c", g: 1.68 },
+    { id: "fifth",        name: "Symphony No. 5",              says: "Symphony No. 5",      c: "#ff8a5c", cd: "#d1602f" },
+    { id: "menuetto",     name: "Minuet in G",                 says: "Minuet in G",         c: "#c9b8f0", cd: "#9379c9", g: 1.95 },
+    { id: "moonlight",    name: "Moonlight Sonata",            says: "Moonlight Sonata",    c: "#5f73c9", cd: "#3a4b96", g: 1.34 },
+    { id: "egmont",       name: "Egmont Overture",             says: "Egmont",              c: "#ffc83a", cd: "#d98f00", g: 0.51 },
+    { id: "eroica3",      name: "Symphony No. 3, Scherzo",     says: "Symphony No. 3",      c: "#8fd66a", cd: "#5aa23a", g: 0.82 },
+    { id: "eroica",       name: "Symphony No. 3, Finale",      says: "Hooray!",             c: "#ff6b5e", cd: "#c9382c", g: 0.83 },
+    { id: "figaro",       name: "The Marriage of Figaro",      says: "Figaro",              c: "#7cc8f5", cd: "#3f95c9" },
+    { id: "sonata",       name: "Sonata in C",                 says: "Sonata in C",         c: "#c9b8f0", cd: "#9379c9", g: 2.07 },
+    { id: "magicflute",   name: "The Magic Flute",             says: "The Magic Flute",     c: "#ffe27a", cd: "#d9b23a", g: 0.65 },
+    { id: "symphony40",   name: "Symphony No. 40",             says: "Symphony No. 40",     c: "#f2b27a", cd: "#c98344" },
+    { id: "nachtmusik",   name: "A Little Night Music",        says: "A Little Night Music", c: "#5f73c9", cd: "#3a4b96", g: 1.32 },
+    { id: "goodnight",    name: "String Quartet in C",         says: "Goodnight Song",      c: "#8fa0e0", cd: "#5a6bb0", g: 1.82 },
+    { id: "summer",       name: "Summer",                      says: "Summer",              c: "#ffc83a", cd: "#d98f00", g: 1.88 },
+    { id: "storm",        name: "Summer Storm",                says: "Summer Storm",        c: "#8a90a5", cd: "#5d6378", g: 0.89 },
+    { id: "autumn",       name: "Autumn",                      says: "Autumn",              c: "#ef7b2b", cd: "#b9541a", g: 1.55 },
+    { id: "winter",       name: "Winter",                      says: "Winter",              c: "#8fd0f5", cd: "#4f9ccc", g: 1.26 },
+    { id: "fireside",     name: "Winter by the Fire",          says: "By the Fire",         c: "#ffa53d", cd: "#cf7410", g: 3.2 }
   ];
   ALL.forEach(function (a) { a.music = 1; });
 
@@ -63,8 +66,8 @@
      On a page, each character is an instrument with a face: id is the piece it plays, pic (if given)
      the instrument drawn, so a whole band can play one piece. beat: how fast everyone sways. */
   var MEET_PAGES = [
-    { text: "Hello, Piano! Piano has black keys and white keys. Tap, tap, tap: a little dance by Bach. [minuet]", sky: "sky-stage", beat: .7,
-      scene: STAGE, animals: [ { id: "minuet", x: 50, y: 62, s: 52, d: 0 } ] },
+    { text: "Hello, Piano! Piano has black keys and white keys. Listen: a quick little waltz by Chopin! [waltz]", sky: "sky-stage", beat: .7,
+      scene: STAGE, animals: [ { id: "waltz", x: 50, y: 62, s: 52, d: 0 } ] },
     { text: "Hello, Violin! Violin is small, with four strings and a bow. Swish, swish: Violin sings about spring. [spring]", sky: "sky-day", beat: .6,
       scene: prop("sun", 86, 14, 20) + prop("cloud", 30, 12, 16) + DAY_HILLS + prop("tree", 84, 40, 40) + prop("flower", 10, 88, 10) + prop("tulip", 30, 92, 9) + prop("daisy", 74, 90, 9),
       animals: [ { id: "spring", x: 48, y: 62, s: 54, d: 0 } ] },
@@ -73,53 +76,53 @@
     { text: "Hello, Flute! Flute is a shiny silver pipe. Blow softly, and it sounds like morning. [morning]", sky: "sky-gold", beat: 1.2,
       scene: prop("sun", 74, 40, 30) + hill(-20, 46, 80, 60, "#8fd46a") + hill(45, 42, 85, 60, "#7cc95a") + ground("#6fbf4d") + prop("tree", 12, 40, 34) + prop("flower", 86, 90, 9),
       animals: [ { id: "morning", x: 44, y: 60, s: 58, d: 0 } ] },
-    { text: "Hello, Trumpet! Trumpet is gold and shiny, and very loud. Ta-ta-taaa! [brandenburg]", sky: "sky-stage", beat: .5,
-      scene: STAGE, animals: [ { id: "brandenburg", x: 50, y: 60, s: 56, d: 0 } ] },
-    { text: "Hello, Harp! Harp has lots and lots of strings. Pluck them, and they sparkle. [canon]", sky: "sky-night", beat: 1.3,
+    { text: "Hello, Trumpet! Trumpet is gold and shiny, and very, very loud. Ta-ta-taaa! [march]", sky: "sky-stage", beat: .5,
+      scene: STAGE, animals: [ { id: "march", x: 50, y: 60, s: 56, d: 0 } ] },
+    { text: "Hello, Harp! Harp has lots and lots of strings. Pluck them, and they sparkle. [harp]", sky: "sky-night", beat: 1.3,
       scene: NIGHT_HILLS + prop("moon", 84, 16, 18) + prop("star", 20, 14, 6) + prop("star", 60, 10, 5),
-      animals: [ { id: "canon", x: 48, y: 60, s: 58, d: 0 } ] },
+      animals: [ { id: "harp", x: 48, y: 60, s: 58, d: 0 } ] },
     { text: "Hello, Drum! Drum keeps the beat. Boom, boom, faster and faster, LOUDER and LOUDER! [mountainking]", sky: "sky-stage", beat: .35,
       scene: STAGE, animals: [ { id: "mountainking", x: 50, y: 62, s: 54, d: 0 } ] },
-    { text: "Now everybody plays together. That is an orchestra! Hooray! [ode]", sky: "sky-stage", beat: .7, end: 1,
+    { text: "Now everybody plays together. That is an orchestra! Hooray! [italian]", sky: "sky-stage", beat: .7, end: 1,
       scene: STAGE,
-      animals: [ { id: "ode", pic: "harp", x: 14, y: 58, s: 30, d: .2 }, { id: "ode", pic: "cello", x: 30, y: 56, s: 32, d: .5 }, { id: "ode", pic: "piano", x: 60, y: 54, s: 34, d: .1, z: 1 },
-                 { id: "ode", pic: "trumpet", x: 86, y: 56, s: 26, d: .7 }, { id: "ode", pic: "violin", x: 44, y: 76, s: 24, d: .3, z: 4 }, { id: "ode", pic: "flute", x: 74, y: 78, s: 22, d: .9, z: 4 },
-                 { id: "ode", pic: "drum", x: 92, y: 82, s: 22, d: .4, z: 4 } ] }
+      animals: [ { id: "italian", pic: "harp", x: 14, y: 58, s: 30, d: .2 }, { id: "italian", pic: "cello", x: 30, y: 56, s: 32, d: .5 }, { id: "italian", pic: "piano", x: 60, y: 54, s: 34, d: .1, z: 1 },
+                 { id: "italian", pic: "trumpet", x: 86, y: 56, s: 26, d: .7 }, { id: "italian", pic: "violin", x: 44, y: 76, s: 24, d: .3, z: 4 }, { id: "italian", pic: "flute", x: 74, y: 78, s: 22, d: .9, z: 4 },
+                 { id: "italian", pic: "drum", x: 92, y: 82, s: 22, d: .4, z: 4 } ] }
   ];
   var BEETHOVEN_PAGES = [
     { text: "This music is by Beethoven. It starts with four big notes: da-da-da-DUM! [fifth]", sky: "sky-stage", beat: .6,
       scene: STAGE, animals: [ { id: "fifth", x: 50, y: 60, s: 44, d: 0 }, { id: "fifth", pic: "violin", x: 20, y: 66, s: 30, d: .4 }, { id: "fifth", pic: "cello", x: 80, y: 62, s: 36, d: .7 } ] },
-    { text: "Piano plays a gentle song for a friend named Elise. [elise]", sky: "room", beat: 1,
-      scene: ROOM + prop("teddy", 86, 86, 12, "z-index:5"), animals: [ { id: "elise", x: 60, y: 62, s: 52, d: 0 } ] },
-    { text: "The moon is up. Piano plays soft and slow: a moonlight song. [moonlight]", sky: "sky-night", beat: 1.7,
+    { text: "Piano plays a gentle little dance: step, step, turn around. [menuetto]", sky: "room", beat: 1,
+      scene: ROOM + prop("teddy", 86, 86, 12, "z-index:5"), animals: [ { id: "menuetto", x: 60, y: 62, s: 52, d: 0 } ] },
+    { text: "The moon is up, but Piano is wide awake! Fast, fast, fast! [moonlight]", sky: "sky-night", beat: .35,
       scene: NIGHT_HILLS + prop("moon", 80, 16, 24) + prop("star", 20, 14, 6) + prop("star", 48, 10, 4),
       animals: [ { id: "moonlight", x: 42, y: 64, s: 52, d: 0 } ] },
     { text: "Trumpet stands up tall and plays a big, brave tune! [egmont]", sky: "sky-stage", beat: .6,
       scene: STAGE, animals: [ { id: "egmont", x: 50, y: 60, s: 56, d: 0 } ] },
-    { text: "Flute dances round and round the meadow. Faster, faster! [seventh]", sky: "sky-day", beat: .4,
+    { text: "Flute dances round and round the meadow. Faster, faster! [eroica3]", sky: "sky-day", beat: .4,
       scene: prop("sun", 14, 14, 20) + prop("cloud", 62, 12, 16) + DAY_HILLS + prop("tree", 88, 40, 40) + prop("daisy", 20, 90, 9) + prop("flower", 70, 92, 9),
-      animals: [ { id: "seventh", x: 50, y: 60, s: 58, d: 0 } ] },
-    { text: "Everybody plays and everybody sings: a song of joy! [ode]", sky: "sky-stage", beat: .7, end: 1,
+      animals: [ { id: "eroica3", x: 50, y: 60, s: 58, d: 0 } ] },
+    { text: "Everybody plays together, as big and happy as can be. Hooray! [eroica]", sky: "sky-stage", beat: .7, end: 1,
       scene: STAGE,
-      animals: [ { id: "ode", pic: "cello", x: 18, y: 58, s: 34, d: .5 }, { id: "ode", pic: "piano", x: 52, y: 54, s: 36, d: .1, z: 1 }, { id: "ode", pic: "trumpet", x: 84, y: 56, s: 28, d: .7 },
-                 { id: "ode", pic: "violin", x: 34, y: 76, s: 26, d: .3, z: 4 }, { id: "ode", pic: "drum", x: 70, y: 80, s: 26, d: .4, z: 4 } ] }
+      animals: [ { id: "eroica", pic: "cello", x: 18, y: 58, s: 34, d: .5 }, { id: "eroica", pic: "piano", x: 52, y: 54, s: 36, d: .1, z: 1 }, { id: "eroica", pic: "trumpet", x: 84, y: 56, s: 28, d: .7 },
+                 { id: "eroica", pic: "violin", x: 34, y: 76, s: 26, d: .3, z: 4 }, { id: "eroica", pic: "drum", x: 70, y: 80, s: 26, d: .4, z: 4 } ] }
   ];
   var MOZART_PAGES = [
     { text: "This music is by Mozart. Violin is in a hurry, hurry, hurry! [figaro]", sky: "sky-day", beat: .45,
       scene: prop("sun", 86, 14, 20) + prop("cloud", 28, 12, 16) + DAY_HILLS + prop("house", 14, 40, 30) + prop("tulip", 88, 90, 9),
       animals: [ { id: "figaro", x: 54, y: 60, s: 56, d: 0 } ] },
-    { text: "Harpsichord looks like a piano, but its strings go pling, pling, pling! [sonata]", sky: "room", beat: .7,
+    { text: "Piano plays a sonata: tinkle, tinkle, up and down the keys. [sonata]", sky: "room", beat: .7,
       scene: ROOM, animals: [ { id: "sonata", x: 60, y: 62, s: 52, d: 0 } ] },
-    { text: "Piano plays a marching song. Left, right, left, right! [turkish]", sky: "sky-stage", beat: .5,
-      scene: STAGE, animals: [ { id: "turkish", x: 50, y: 62, s: 52, d: 0 } ] },
+    { text: "Flute plays music from a story about a magic flute. Abracadabra! [magicflute]", sky: "sky-night", beat: .5,
+      scene: NIGHT_HILLS + prop("moon", 82, 16, 20) + prop("star", 18, 14, 6) + prop("star", 52, 10, 4), animals: [ { id: "magicflute", x: 48, y: 60, s: 58, d: 0 } ] },
     { text: "Violin plays quick, quick, quick, and Cello helps. [symphony40]", sky: "sky-stage", beat: .45,
       scene: STAGE + prop("stand", 50, 70, 22), animals: [ { id: "symphony40", x: 28, y: 62, s: 46, d: 0 }, { id: "symphony40", pic: "cello", x: 74, y: 60, s: 50, d: .4 } ] },
     { text: "At night, Cello plays a little night music for the stars. [nachtmusik]", sky: "sky-night", beat: .6,
       scene: NIGHT_HILLS + prop("moon", 16, 16, 20) + prop("star", 60, 12, 6) + prop("star", 84, 22, 4) + prop("pine", 88, 46, 30),
       animals: [ { id: "nachtmusik", x: 50, y: 60, s: 58, d: 0 } ] },
-    { text: "Mozart played a tune you know: Twinkle, twinkle, little star. Goodnight, Marimba! [twinkle]", sky: "sky-night", beat: 1.2, end: 1,
+    { text: "Night, night. Violin and Cello play a soft, sleepy song for you. Goodnight! [goodnight]", sky: "sky-night", beat: 1.4, end: 1,
       scene: NIGHT_HILLS + prop("moon", 84, 14, 18) + prop("star", 20, 14, 7) + prop("star", 50, 10, 5) + prop("star", 66, 22, 4),
-      animals: [ { id: "twinkle", x: 50, y: 64, s: 56, d: 0 } ] }
+      animals: [ { id: "goodnight", pic: "violin", x: 30, y: 64, s: 46, d: 0 }, { id: "goodnight", x: 68, y: 62, s: 52, d: .5 } ] }
   ];
   var SEASON_PAGES = [
     { text: "Violin plays the seasons. First comes spring: the birds sing and the flowers wake up. [spring]", sky: "sky-day", beat: .6,
@@ -138,7 +141,7 @@
     { text: "Winter. Brrr! Violin shivers and shakes in the cold, cold snow. [winter]", sky: "sky-snow", beat: .3,
       scene: prop("cloud", 70, 12, 16) + hill(-20, 42, 80, 60, "#e9f4fb") + hill(40, 40, 90, 60, "#dcedf8") + ground("#fff") + prop("snowpine", 88, 54, 26) + prop("snowflake", 16, 18, 8) + prop("snowflake", 52, 10, 6) + SNOW,
       animals: [ { id: "winter", x: 46, y: 62, s: 54, d: 0 } ] },
-    { text: "Inside by the warm fire, Cello plays a cozy song. Goodnight! [fireside]", sky: "room", beat: 1.4, end: 1,
+    { text: "Inside by the warm fire, Violin sings a cozy song while the rain goes pitter-patter. Goodnight! [fireside]", sky: "room", beat: 1.4, end: 1,
       scene: ROOM + '<i class="hearth" style="left:56%;top:26%"></i>' + pic("fire", 78, 71, 26),
       animals: [ { id: "fireside", x: 34, y: 60, s: 56, d: 0, z: 4 } ] }
   ];
@@ -147,12 +150,12 @@
   // grid: [columns when wide, columns when tall]; flow "column" fills the wide grid downwards.
   var BOOKS = [
     { id: "meet", title: "Meet the Instruments", kind: "Music", cover: ["violin", "trumpet", "drum"], sky: "sky-stage", module: ["#7b4fc9", "#55339a", "#36205f"], pages: MEET_PAGES, grid: [2, 4], flow: "column",
-      keys: ["minuet", "spring", "celloprelude", "morning", "brandenburg", "canon", "mountainking", "ode"] },
+      keys: ["waltz", "spring", "celloprelude", "morning", "march", "harp", "mountainking", "italian"] },
     { id: "beethoven", title: "Beethoven", kind: "Music", cover: ["drum", "piano", "trumpet"], sky: "sky-stage", module: ["#3a3145", "#241d2c", "#17121d"], pages: BEETHOVEN_PAGES, grid: [2, 3], flow: "column",
-      keys: ["fifth", "elise", "moonlight", "egmont", "seventh", "ode"] },
-    { id: "mozart", title: "Mozart", kind: "Music", cover: ["violin", "harpsichord", "marimba"], sky: "sky-day", module: ["#c8443c", "#952d27", "#5e1b17"], pages: MOZART_PAGES, grid: [2, 3], flow: "column",
-      keys: ["figaro", "sonata", "turkish", "symphony40", "nachtmusik", "twinkle"] },
-    { id: "seasons", title: "The Four Seasons", kind: "Music by Vivaldi", cover: ["violin", "cello", "harp"], sky: "sky-day", module: ["#5aa9a0", "#3a7d75", "#24514c"], pages: SEASON_PAGES, grid: [2, 3], flow: "column",
+      keys: ["fifth", "menuetto", "moonlight", "egmont", "eroica3", "eroica"] },
+    { id: "mozart", title: "Mozart", kind: "Music", cover: ["violin", "piano", "flute"], sky: "sky-day", module: ["#c8443c", "#952d27", "#5e1b17"], pages: MOZART_PAGES, grid: [2, 3], flow: "column",
+      keys: ["figaro", "sonata", "magicflute", "symphony40", "nachtmusik", "goodnight"] },
+    { id: "seasons", title: "The Four Seasons", kind: "Music by Vivaldi", cover: ["s_spring", "violin", "s_winter"], sky: "sky-day", module: ["#5aa9a0", "#3a7d75", "#24514c"], pages: SEASON_PAGES, grid: [2, 3], flow: "column",
       keys: ["spring", "summer", "storm", "autumn", "winter", "fireside"],
       icons: { spring: "s_spring", summer: "s_summer", storm: "s_storm", autumn: "s_autumn", winter: "s_winter", fireside: "s_fireside" } }
   ];
@@ -162,15 +165,15 @@
       MEADOW = "linear-gradient(#7cc8ff 0, #b5e2ff 60%, #74c455 60%, #5fb043 100%)", NIGHT = "linear-gradient(#1c245c 0, #33407f 62%, #1f5a4a 62%)",
       DUSK = "linear-gradient(#4f66b8 0, #7f97d8 62%, #c3d3ee 62%)", HEARTH = "linear-gradient(#3a241c, #2b1a14)", VELVET = "radial-gradient(#8e3a7a, #4a1d4f)";
   var SCENE = { meet: VELVET, beethoven: VELVET, mozart: CREAM, seasons: SKY };
-  var BEHIND = { moonlight: NIGHT, nachtmusik: NIGHT, twinkle: NIGHT, canon: NIGHT, seventh: MEADOW, spring: MEADOW, figaro: MEADOW, morning: "linear-gradient(#ffb347, #ffe08a)",
-    summer: "linear-gradient(#ffd98a, #ffc46b)", storm: STORM, autumn: FALL, winter: DUSK, fireside: HEARTH, elise: CREAM, sonata: CREAM };
+  var BEHIND = { moonlight: NIGHT, nachtmusik: NIGHT, goodnight: NIGHT, harp: NIGHT, magicflute: NIGHT, eroica3: MEADOW, spring: MEADOW, figaro: MEADOW, morning: "linear-gradient(#ffb347, #ffe08a)",
+    summer: "linear-gradient(#ffd98a, #ffc46b)", storm: STORM, autumn: FALL, winter: DUSK, fireside: HEARTH, menuetto: CREAM, sonata: CREAM };
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
 
   // ANIMAL_SOUNDS, when a page defines it, holds the recordings as data: URLs (the one-file build).
   var inline = window.ANIMAL_SOUNDS || null;
-  var byId = {}, keys = {}, onPage = {}, pageEls = [], page = 0;
+  var byId = {}, keys = {}, onPage = {}, homePage = {}, pageEls = [], page = 0;
   ALL.forEach(function (a) { byId[a.id] = a; });
 
   /* ---------- sound ---------- */
@@ -222,14 +225,17 @@
     var p = playing; playing = null;
     p.src.onended = null;
     // a short fade, so a sound cut off by the next one slides away instead of clicking off
-    try { p.gain.gain.setValueAtTime(p.vol, ctx.currentTime); p.gain.gain.linearRampToValueAtTime(0, ctx.currentTime + .15); p.src.stop(ctx.currentTime + .16); } catch (e) {}
+    try { p.gain.gain.cancelScheduledValues(ctx.currentTime); p.gain.gain.setValueAtTime(p.gain.gain.value, ctx.currentTime); p.gain.gain.linearRampToValueAtTime(0, ctx.currentTime + .15); p.src.stop(ctx.currentTime + .16); } catch (e) {}
     endedAt = Date.now();
     quiet(p.id);
   }
+  // Each clip is an untouched excerpt of its recording: it is levelled (g) and eased in and out here.
   function start(id, vol) {
-    var src = ctx.createBufferSource(), gain = ctx.createGain();
+    var src = ctx.createBufferSource(), gain = ctx.createGain(), t = ctx.currentTime, len = buffers[id].duration;
+    vol *= byId[id].g || 1;
     src.buffer = buffers[id]; src.connect(gain); gain.connect(ctx.destination);
-    gain.gain.value = vol;
+    gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(vol, t + .06);
+    gain.gain.setValueAtTime(vol, t + Math.max(.1, len - 2.5)); gain.gain.linearRampToValueAtTime(0, t + len);
     var me = { id: id, src: src, gain: gain, vol: vol, at: ctx.currentTime };
     src.onended = function () { if (playing === me) { playing = null; endedAt = Date.now(); quiet(id); } };
     playing = me;
@@ -280,21 +286,28 @@
   //   to full as soon as another sound is played or there is a few seconds' pause.
   var bubbleTimer = 0, lastAt = 0, lastId = null, endedAt = 0, streak = 0;
   var HOLD = 500, BREATH = 400, RESET = 6000;
+  var JUMP = 1000;                                       // a button that turns the page waits a second after the last piece started
   // On a story page where someone has borrowed a sound (the rooster who moos), pressing them plays that sound.
   function voice(id) {
     var as = PAGES[page] && PAGES[page].as;
     if (as) for (var k in as) if (as[k] === id) return k;
     return id;
   }
-  function speak(id) {
-    var a = byId[id]; if (!a) return;
+  // true when the calm rules below would ignore a press of id right now
+  function refused(id) {
     var now = Date.now();
     var busy = playing ? playing.id : (wanted && now - lastAt < 1200 ? wanted : null);
     if (busy) {
-      if (busy === id) return;
+      if (busy === id) return true;
       var len = playing && buffers[busy] ? buffers[busy].duration * 1000 : 1200;
-      if (now - lastAt < Math.min(len, HOLD)) return;
-    } else if (now - lastAt < 250 || (id === lastId && now - endedAt < BREATH)) return;
+      return now - lastAt < Math.min(len, HOLD);
+    }
+    return now - lastAt < 250 || (id === lastId && now - endedAt < BREATH);
+  }
+  function speak(id) {
+    var a = byId[id]; if (!a) return;
+    var now = Date.now();
+    if (refused(id)) return;
     streak = id === lastId && now - Math.max(endedAt, lastAt) < RESET ? streak + 1 : 0;
     lastAt = now; lastId = id;
     initAudio(); wake(); stop();
@@ -491,7 +504,7 @@
     stop(); wanted = null;
     book = b; PAGES = b.pages; ANIMALS = b.keys.map(function (id) { return byId[id]; });
     pageEls.forEach(function (p) { p.parentNode.removeChild(p); });
-    pageEls = []; keys = {}; onPage = {};
+    pageEls = []; keys = {}; onPage = {}; homePage = {};
     $("dots").innerHTML = ""; $("keys").innerHTML = "";
     var root = document.documentElement.style;
     root.setProperty("--module", b.module[0]); root.setProperty("--module-edge", b.module[1]); root.setProperty("--hole", b.module[2]);
@@ -503,6 +516,7 @@
     p.animals.forEach(function (pos) {
       var a = byId[pos.id];
       if (!(a.id in onPage) && !p.text) onPage[a.id] = i;
+      if (!(a.id in homePage)) homePage[a.id] = i;
       var b = el("button", "animal");
       b.setAttribute("data-id", a.id);
       b.setAttribute("aria-label", a.name);
@@ -526,7 +540,11 @@
     k.style.cssText = "--c:" + col[0] + ";--cd:" + col[1];
     var s = el("span"); s.innerHTML = keyPic(a.id); k.appendChild(s);
     s.style.background = BEHIND[a.id] || SCENE[book.id];
-    press(k, function () { speak(a.id); });
+    press(k, function () {                                // a button takes you to its instrument's page, then plays
+      var h = homePage[a.id];
+      if (h != null && h !== page) { if (refused(a.id) || Date.now() - lastAt < JUMP) return; show(h, h > page ? 1 : -1); }
+      speak(a.id);
+    });
     $("keys").appendChild(k);
     keys[a.id] = k;
   });

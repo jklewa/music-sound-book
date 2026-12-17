@@ -533,17 +533,17 @@
     J("stick b", 140, 20, "r:-6,0;w:-14,2", ln("M140 20l-10 50", "#8a5a36", 5) + e(129, 72, 9, 9, "#ff6b5e"))));
 
   // the music buttons' pictures: each piece shows the instrument that plays it on its page
-  var PLAYS = { minuet: "piano", spring: "violin", celloprelude: "cello", morning: "flute", brandenburg: "trumpet", canon: "harp", mountainking: "drum",
-    fifth: "drum", elise: "piano", moonlight: "piano", egmont: "trumpet", seventh: "flute",
-    figaro: "violin", sonata: "harpsichord", turkish: "piano", symphony40: "violin", nachtmusik: "cello", twinkle: "marimba",
-    summer: "violin", storm: "violin", autumn: "violin", winter: "violin", fireside: "cello" };
+  var PLAYS = { waltz: "piano", spring: "violin", celloprelude: "cello", morning: "flute", march: "trumpet", harp: "harp", mountainking: "drum",
+    fifth: "drum", menuetto: "piano", moonlight: "piano", egmont: "trumpet", eroica3: "flute",
+    figaro: "violin", sonata: "piano", magicflute: "flute", symphony40: "violin", nachtmusik: "cello", goodnight: "cello",
+    summer: "violin", storm: "violin", autumn: "violin", winter: "violin", fireside: "violin" };
   for (var k in PLAYS) A[k] = A[PLAYS[k]];
   // the Four Seasons buttons show the season, so a small child can tell them apart
   A.s_spring = svg(fit(inner(P.flower), 0, 0, 1)); A.s_summer = P.sun; A.s_storm = P.stormcloud; A.s_autumn = P.leaf; A.s_winter = P.snowflake; A.s_fireside = A.fire;
   // everybody together: a little band in one picture
   function inner(pic) { return pic.replace(/^<svg[^>]*>|<\/svg>$/g, ""); }
-  A.ode = svg(fit(inner(A.violin), 0, 24, .5) + fit(inner(A.drum), 96, 86, .5) + fit(inner(A.trumpet), 64, 0, .52) + fit(inner(A.flute), -10, 90, .52));
-  A.band = A.ode;
+  A.italian = A.eroica = svg(fit(inner(A.violin), 0, 24, .5) + fit(inner(A.drum), 96, 86, .5) + fit(inner(A.trumpet), 64, 0, .52) + fit(inner(A.flute), -10, 90, .52));
+  A.band = A.italian;
 
   /* Acting. rigOf reads the joints of a drawn character once; pose sets them for a = how far into
      its sounding pose (0..1), v = how loud right now (0..1), t = seconds, for the trembles. */
