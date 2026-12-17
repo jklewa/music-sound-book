@@ -215,8 +215,8 @@
   .cover .title { margin: 6% 4% 0; padding: .25em .7em; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 900; font-size: calc(var(--w) * .092); line-height: 1.1; text-align: center; box-shadow: 0 5px 0 rgba(0,0,0,.14); }
   .cover .kind { margin-top: 4%; font-weight: 800; font-size: calc(var(--w) * .062); color: var(--ink); opacity: .7; letter-spacing: .04em; text-transform: uppercase; }
   .cover:focus-visible { outline: 5px solid #fff; outline-offset: 4px; }
-  body.tall #covers { --w: min(40vw, 30vh); }   /* two by two */
-  .cover.sky-stage .kind { color: #fff; opacity: .85; }
+  body.tall #covers { --w: min(40vw, 22vh); }   /* two by two, and a fifth below */
+  .cover.sky-stage .kind, .cover.sky-night .kind { color: #fff; opacity: .85; }
 
   /* portrait: the module goes under the page */
   body.tall { flex-direction: column; }
@@ -254,6 +254,10 @@
   .valance { left: -2%; right: -2%; top: -1%; height: 11%; z-index: 2; background: #a8203a; border-bottom: calc(var(--u) * 1.2) solid #e8b53a; border-radius: 0 0 50% 50% / 0 0 40% 40%; }
   .boards { left: 0; right: 0; bottom: 0; height: 30%; background: repeating-linear-gradient(90deg, #b5784a 0, #b5784a calc(var(--u) * 9), #9c6236 calc(var(--u) * 9), #9c6236 calc(var(--u) * 9.6)); box-shadow: inset 0 calc(var(--u) * 1.4) 0 #7a4a2b; }
   .spot { left: 20%; right: 20%; bottom: 4%; height: 26%; z-index: 1; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 244, 200, .55), rgba(255, 244, 200, 0) 70%); }
+  .rain { top: -20%; left: 0; right: 0; height: 120%; z-index: 3; opacity: .7; animation: rain 1.2s linear infinite;
+    background-image: linear-gradient(170deg, transparent 0 46%, #cfe6ff 46% 48%, transparent 48%), linear-gradient(170deg, transparent 0 46%, #e3f1ff 46% 48%, transparent 48%);
+    background-size: 46px 70px, 70px 110px; background-position: 0 0, 23px 30px; }
+  @keyframes rain { from { transform: translateY(0); } to { transform: translateY(110px); } }
   .sky-storm { background: linear-gradient(#3d4660, #7d89a3 62%); }
   .sky-autumn { background: linear-gradient(#ffb36b, #ffe1b5 60%); }
   /* music: while a piece plays the players sway, the instruments bop, and notes float up */
@@ -283,7 +287,7 @@
   .hearth::after { content: ""; position: absolute; left: 16%; right: 16%; bottom: 0; height: 62%; background: #2b1a14; border-radius: calc(var(--u) * 12) calc(var(--u) * 12) 0 0; }
   .floor { left: 0; right: 0; bottom: 0; height: 22%; background: #a86f43; box-shadow: inset 0 calc(var(--u) * 1.2) 0 rgba(0,0,0,.12); }
 
-  @media (prefers-reduced-motion: reduce) { .page.groove .animal span, .page.groove > i.inst svg { animation: none; } .flynote { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .page.groove .animal span, .page.groove > i.inst svg, .rain { animation: none; } .flynote { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .snow { animation: none; }
     .page.show .animal span, .body, .head, .neck, .trunk, .tail, .ear, .wave, .sway, .drift, .rays, .gust, .flame, .light, .twinkle, .topstar { animation: none; }

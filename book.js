@@ -33,7 +33,17 @@
     { id: "storm",        name: "Summer Storm",                says: "Summer Storm",        c: "#8a90a5", cd: "#5d6378", g: 0.89 },
     { id: "autumn",       name: "Autumn",                      says: "Autumn",              c: "#ef7b2b", cd: "#b9541a", g: 1.55 },
     { id: "winter",       name: "Winter",                      says: "Winter",              c: "#8fd0f5", cd: "#4f9ccc", g: 1.26 },
-    { id: "fireside",     name: "Winter by the Fire",          says: "By the Fire",         c: "#ffa53d", cd: "#cf7410", g: 3.2 }
+    { id: "fireside",     name: "Winter by the Fire",          says: "By the Fire",         c: "#ffa53d", cd: "#cf7410", g: 3.2 },
+    { id: "ncmarch",      name: "March, The Nutcracker",         says: "March",               c: "#ff6b5e", cd: "#c9382c", g: 1.54 },
+    { id: "sugarplum",    name: "Dance of the Sugar Plum Fairy", says: "Sugar Plum Fairy",    c: "#ff9ac0", cd: "#d4558f", g: 5.62 },
+    { id: "trepak",       name: "Trepak, The Nutcracker",        says: "Russian Dance",       c: "#ffc83a", cd: "#d98f00", g: 1.32 },
+    { id: "reedflutes",   name: "Dance of the Reed Flutes",      says: "Reed Flutes",         c: "#8fd66a", cd: "#5aa23a", g: 3.98 },
+    { id: "flowers",      name: "Waltz of the Flowers",          says: "Waltz of the Flowers", c: "#c9b8f0", cd: "#9379c9", g: 4.17 },
+    { id: "newworld",     name: "New World Symphony, Finale",    says: "New World Symphony",  c: "#7cc8f5", cd: "#3f95c9", g: 0.74 },
+    { id: "largo",        name: "New World Symphony, Largo",     says: "Going Home",          c: "#ffb07a", cd: "#d97a3f", g: 5.0 },
+    { id: "polonaise",    name: "Heroic Polonaise",              says: "Heroic Polonaise",    c: "#ff8a5c", cd: "#d1602f", g: 1.16 },
+    { id: "raindrop",     name: "Raindrop Prelude",              says: "Raindrop Prelude",    c: "#8fa0e0", cd: "#5a6bb0", g: 2.38 },
+    { id: "nocturne",     name: "Nocturne in E-flat",            says: "Nocturne",            c: "#5f73c9", cd: "#3a4b96", g: 1.57 }
   ];
   ALL.forEach(function (a) { a.music = 1; });
 
@@ -145,6 +155,38 @@
       animals: [ { id: "fireside", x: 34, y: 60, s: 56, d: 0, z: 4 } ] }
   ];
 
+  // Great music: the Nutcracker, the New World Symphony and Chopin.
+  var NUTTREE = pic("tree", 80, 58, 40, "z-index:2") + prop("gift", 66, 84, 10, "z-index:3") + prop("gift", 92, 86, 8, "z-index:3") + prop("stocking", 46, 22, 8);
+  var GREAT_PAGES = [
+    { text: "This music is from The Nutcracker, a Christmas story. The toy soldiers march: left, right, left, right! [ncmarch]", sky: "room", beat: .55,
+      scene: ROOM + NUTTREE, animals: [ { id: "ncmarch", x: 40, y: 62, s: 46, d: 0, z: 4 }, { id: "ncmarch", pic: "drum", x: 18, y: 78, s: 26, d: .4, z: 4 } ] },
+    { text: "Celesta looks like a little piano, but it rings like tiny bells. Here comes the Sugar Plum Fairy: tiptoe, tiptoe. [sugarplum]", sky: "sky-night", beat: .9,
+      scene: STARS + prop("moon", 84, 14, 18) + prop("star", 20, 14, 6) + prop("star", 56, 10, 4) + hill(-20, 46, 90, 60, "#d5e3f5") + hill(40, 42, 90, 60, "#c3d3ee") + ground("#e4ecfb") + SNOW,
+      animals: [ { id: "sugarplum", x: 50, y: 62, s: 52, d: 0 } ] },
+    { text: "A Russian dance! Jump, kick, spin, faster and faster. Hey! [trepak]", sky: "sky-snow", beat: .3,
+      scene: prop("cloud", 70, 12, 16) + hill(-20, 42, 80, 60, "#e9f4fb") + hill(40, 40, 90, 60, "#dcedf8") + ground("#fff") + prop("snowpine", 90, 54, 26) + SNOW,
+      animals: [ { id: "trepak", x: 36, y: 62, s: 48, d: 0 }, { id: "trepak", pic: "drum", x: 70, y: 70, s: 34, d: .4 } ] },
+    { text: "Three flutes play a dance together: tootle-oo, tootle-oo! [reedflutes]", sky: "sky-stage", beat: .6,
+      scene: STAGE, animals: [ { id: "reedflutes", x: 28, y: 62, s: 40, d: 0 }, { id: "reedflutes", x: 50, y: 58, s: 42, d: .3 }, { id: "reedflutes", x: 72, y: 62, s: 40, d: .6 } ] },
+    { text: "Harp plays, and the flowers wake up and waltz: one, two, three, one, two, three. [flowers]", sky: "sky-day", beat: .7,
+      scene: prop("sun", 86, 14, 20) + prop("cloud", 30, 12, 16) + DAY_HILLS + prop("flower", 10, 86, 11) + prop("tulip", 24, 92, 10) + prop("daisy", 74, 88, 10) + prop("flower", 88, 92, 11) + prop("tulip", 62, 94, 9) + prop("sunflower", 92, 66, 12),
+      animals: [ { id: "flowers", x: 46, y: 60, s: 54, d: 0 } ] },
+    { text: "This music is by Dvořák, about a big new world across the sea. Trumpet plays a mighty tune! [newworld]", sky: "sky-day", beat: .6,
+      scene: prop("sun", 14, 14, 18) + prop("cloud", 60, 12, 18) + DAY_HILLS + prop("house", 88, 42, 22),
+      animals: [ { id: "newworld", x: 50, y: 58, s: 44, d: 0 }, { id: "newworld", pic: "drum", x: 22, y: 74, s: 30, d: .4 }, { id: "newworld", pic: "violin", x: 78, y: 74, s: 30, d: .7 } ] },
+    { text: "The sun goes down. English Horn sings a soft song about going home. [largo]", sky: "sky-dusk", beat: 1.6,
+      scene: hill(-20, 46, 90, 60, "#8f7fb8") + hill(40, 42, 90, 60, "#7a6aa6") + ground("#6a5a96") + prop("house", 80, 46, 24),
+      animals: [ { id: "largo", x: 38, y: 60, s: 56, d: 0 } ] },
+    { text: "Now Chopin! Piano plays a proud, brave dance: ta-dum, ta-dum! [polonaise]", sky: "sky-stage", beat: .5,
+      scene: STAGE, animals: [ { id: "polonaise", x: 50, y: 62, s: 52, d: 0 } ] },
+    { text: "Pitter, patter. Piano plays the raindrops: drip, drip, drip, all day long. [raindrop]", sky: "sky-storm", beat: 1.1,
+      scene: prop("cloud", 20, 14, 22) + prop("cloud", 70, 10, 20) + hill(-20, 42, 80, 60, "#5f8a4a") + hill(45, 38, 85, 60, "#557f42") + ground("#4f773d") + '<i class="rain"></i>',
+      animals: [ { id: "raindrop", x: 50, y: 62, s: 52, d: 0 } ] },
+    { text: "The stars come out. Piano plays a dreamy night song. Goodnight! [nocturne]", sky: "sky-night", beat: 1.5, end: 1,
+      scene: NIGHT_HILLS + prop("moon", 16, 16, 20) + prop("star", 60, 12, 6) + prop("star", 84, 22, 4) + prop("star", 40, 20, 4),
+      animals: [ { id: "nocturne", x: 44, y: 62, s: 52, d: 0 } ] }
+  ];
+
   // module: the colour of the plastic sound module and its shaded side.
   // grid: [columns when wide, columns when tall]; flow "column" fills the wide grid downwards.
   var BOOKS = [
@@ -156,16 +198,20 @@
       keys: ["figaro", "sonata", "fluteconcerto", "symphony40", "nachtmusik", "goodnight"] },
     { id: "seasons", title: "The Four Seasons", kind: "Music by Vivaldi", cover: ["s_spring", "violin", "s_winter"], sky: "sky-day", module: ["#5aa9a0", "#3a7d75", "#24514c"], pages: SEASON_PAGES, grid: [2, 3], flow: "column",
       keys: ["spring", "summer", "storm", "autumn", "winter", "fireside"],
-      icons: { spring: "s_spring", summer: "s_summer", storm: "s_storm", autumn: "s_autumn", winter: "s_winter", fireside: "s_fireside" } }
+      icons: { spring: "s_spring", summer: "s_summer", storm: "s_storm", autumn: "s_autumn", winter: "s_winter", fireside: "s_fireside" } },
+    { id: "great", title: "Great Music", kind: "Tchaikovsky, Dvořák, Chopin", cover: ["celesta", "trumpet", "piano"], sky: "sky-night", module: ["#2f7fb5", "#1f5c8a", "#143d5c"], pages: GREAT_PAGES, grid: [2, 5], flow: "column",
+      keys: ["ncmarch", "sugarplum", "trepak", "reedflutes", "flowers", "newworld", "largo", "polonaise", "raindrop", "nocturne"],
+      icons: { ncmarch: "i_gift", raindrop: "i_rain", nocturne: "i_moon" } }
   ];
   var ANIMALS = [], PAGES = [], book = null;
   // What a button shows behind its picture: a little scene that suits the music.
   var CREAM = "radial-gradient(#fffaf0, #ffe4b0)", SKY = "linear-gradient(#69c3ff, #c9ecff)", STORM = "linear-gradient(#5d6a86, #9aa6bd)", FALL = "linear-gradient(#ffe0b0, #ffb877)",
       MEADOW = "linear-gradient(#7cc8ff 0, #b5e2ff 60%, #74c455 60%, #5fb043 100%)", NIGHT = "linear-gradient(#1c245c 0, #33407f 62%, #1f5a4a 62%)",
       DUSK = "linear-gradient(#4f66b8 0, #7f97d8 62%, #c3d3ee 62%)", HEARTH = "linear-gradient(#3a241c, #2b1a14)", VELVET = "radial-gradient(#8e3a7a, #4a1d4f)";
-  var SCENE = { meet: VELVET, beethoven: VELVET, mozart: CREAM, seasons: SKY };
+  var SCENE = { meet: VELVET, beethoven: VELVET, mozart: CREAM, seasons: SKY, great: NIGHT };
   var BEHIND = { moonlight: NIGHT, nachtmusik: NIGHT, goodnight: NIGHT, harp: NIGHT, fluteconcerto: MEADOW, eroica3: MEADOW, spring: MEADOW, figaro: MEADOW, morning: "linear-gradient(#ffb347, #ffe08a)",
-    summer: "linear-gradient(#ffd98a, #ffc46b)", storm: STORM, autumn: FALL, winter: DUSK, fireside: HEARTH, menuetto: CREAM, sonata: CREAM };
+    summer: "linear-gradient(#ffd98a, #ffc46b)", storm: STORM, autumn: FALL, winter: DUSK, fireside: HEARTH, menuetto: CREAM, sonata: CREAM,
+    ncmarch: HEARTH, trepak: DUSK, flowers: MEADOW, newworld: MEADOW, largo: "linear-gradient(#ffb07a, #8f7fb8)", polonaise: VELVET, raindrop: STORM, reedflutes: VELVET };
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
@@ -569,7 +615,7 @@
     tap(c, function () { open(b); });
     $("covers").appendChild(c);
   });
-  document.documentElement.style.setProperty("--books", Math.min(BOOKS.length, 4));
+  document.documentElement.style.setProperty("--books", BOOKS.length);
 
   // The arrows turn the page when a short press is let go on them: a hand resting on one, or a
   // finger dragged across, turns nothing. One turn at a time, so mashing can't flick through the book.

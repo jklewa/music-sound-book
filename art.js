@@ -474,6 +474,10 @@
   A.harpsichord = upright({ c: "#3f6fa8", dark: "#264b78", panel: "#5a8bc4",
     trim: ln("M46 56h108v48h-108z", GOLD, 3) + e(56, 160, 4, 4, GOLD) + e(144, 160, 4, 4, GOLD) }).replace('fill="#fffdf3"', 'fill="#ffe7a3"');
 
+  // the celesta: a little piano whose hammers strike bells, so it is drawn cream and gold, with stars
+  A.celesta = upright({ c: "#f4e9d6", dark: "#c9a24a", panel: "#fff8ec",
+    trim: star(60, 58, 6, "#e8b53a") + star(140, 58, 6, "#e8b53a") + star(52, 98, 4, "#e8b53a") + star(148, 98, 4, "#e8b53a") }).replace('fill="#fffdf3"', 'fill="#fff3c4"');
+
   // Violin and cello. The violin is small, golden and held slanted, with a chin rest; the cello is
   // big, dark and stands upright on its spike. While they play, the bow strokes along its own length
   // across the strings, up-bow and down-bow (the "x" move below), instead of swinging.
@@ -507,6 +511,14 @@
     face(100, 46, 4.6) +
     [96, 116, 136, 156].map(function (y) { return e(100, y, 9, 7, "#9aa4b2") + e(100, y - 1, 6, 4.5, "#eef2f7"); }).join("") +
     ln("M110 96v60", "#aeb7c4", 3)));
+
+  // the English horn: a long dark-wood oboe with a bulb-shaped bell, a curved metal neck and a reed
+  A.englishhorn = svg(shadow(26) + rig("t:0,-3,0,-6;w:4,.7",
+    ln("M100 30q0-14 8-20", "#c9ccd4", 4) + r(106, 4, 6, 10, 2, "#d9a35a") +
+    r(86, 28, 28, 132, 13, "#3b2a22") + r(90, 32, 6, 124, 3, "#5a4234") + e(100, 166, 22, 20, "#3b2a22") + e(94, 160, 6, 8, "#5a4234") +
+    r(84, 26, 32, 8, 4, "#c9ccd4") + r(84, 88, 32, 6, 3, "#c9ccd4") + e(100, 182, 14, 6, "#2b1d16") +
+    face(100, 54, 4.6) +
+    [104, 118, 132, 146].map(function (y) { return e(100, y, 7, 5, "#c9ccd4") + e(100, y - 1, 4.5, 3, "#eef2f7"); }).join("")));
 
   // the trumpet: its face is the bell, which swells as it plays
   A.trumpet = svg(shadow(44) + ln("M140 140v44M140 184l-22 6M140 184l22 6", "#3b3b48", 5) + rig("t:0,-2,0,-6",
@@ -548,10 +560,14 @@
   var PLAYS = { waltz: "piano", spring: "violin", celloprelude: "cello", morning: "flute", march: "trumpet", harp: "harp", mountainking: "drum",
     fifth: "violin", menuetto: "piano", moonlight: "piano", egmont: "trumpet", eroica3: "violin",
     figaro: "violin", sonata: "piano", fluteconcerto: "flute", symphony40: "violin", nachtmusik: "violin", goodnight: "cello",
-    summer: "violin", storm: "violin", autumn: "violin", winter: "violin", fireside: "violin" };
+    summer: "violin", storm: "violin", autumn: "violin", winter: "violin", fireside: "violin",
+    ncmarch: "trumpet", sugarplum: "celesta", trepak: "violin", reedflutes: "flute", flowers: "harp", newworld: "trumpet", largo: "englishhorn",
+    polonaise: "piano", raindrop: "piano", nocturne: "piano" };
   for (var k in PLAYS) A[k] = A[PLAYS[k]];
   // the Four Seasons buttons show the season, so a small child can tell them apart
   A.s_spring = svg(fit(inner(P.flower), 0, 0, 1)); A.s_summer = P.sun; A.s_storm = P.stormcloud; A.s_autumn = P.leaf; A.s_winter = P.snowflake; A.s_fireside = A.fire;
+  // pictures for Great Music's buttons, so three pianos and two trumpets can be told apart
+  A.i_gift = P.gift; A.i_moon = P.moon; A.i_rain = svg(fit(inner(P.cloud), 10, -34, .9) + ln("M70 112l-7 18M96 118l-7 18M122 112l-7 18M148 118l-7 18M84 140l-6 14M110 146l-6 14M136 140l-6 14", "#3f8ff0", 6));
   // everybody together: a little band in one picture
   function inner(pic) { return pic.replace(/^<svg[^>]*>|<\/svg>$/g, ""); }
   A.italian = A.eroica = svg(fit(inner(A.violin), 0, 24, .5) + fit(inner(A.drum), 96, 86, .5) + fit(inner(A.trumpet), 64, 0, .52) + fit(inner(A.flute), -10, 90, .52));

@@ -6,7 +6,7 @@ its button, or the instrument itself, plays a short piece of famous music while 
 along, the page sways to the beat and notes float up. Made for 2 and 3 year olds, read aloud by a
 grown-up. A sister app of the animal sound book, built on the same engine.
 
-Four books:
+Five books:
 
 | Book | Pages |
 |---|---|
@@ -14,6 +14,7 @@ Four books:
 | Beethoven | Symphony No. 5, Minuet in G, Moonlight Sonata, Egmont, Symphony No. 3 (Scherzo and Finale) |
 | Mozart | Figaro, Sonata in C, Flute Concerto No. 2, Symphony No. 40, A Little Night Music, a goodnight string quartet |
 | The Four Seasons (Vivaldi) | Spring, Summer, a summer storm, Autumn, Winter, by the fire |
+| Great Music | The Nutcracker (March, Sugar Plum Fairy on the celesta, Russian Dance, Reed Flutes, Waltz of the Flowers on the harp), Dvořák's New World Symphony (the finale's big tune, and the Largo's English horn), and Chopin (Heroic Polonaise, Raindrop Prelude, Nocturne) |
 
 Each page's words name the instrument and the piece; a small picture in the sentence shows which
 button to press, and that button pulses. When it has been played, stars fly up and the next-page
@@ -93,6 +94,9 @@ Every clip is a real performance: about 20 seconds cut from a recording, left ex
 | nachtmusik | Mozart, Eine kleine Nachtmusik, first movement | Advent Chamber Orchestra | Free Music Archive | CC BY-SA 3.0 |
 | goodnight | Mozart, String Quartet No. 19 in C, K. 465, Andante cantabile | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 
-The CC BY-NC-ND recordings (cello, harp and flute) may be shared only unchanged, credited, and not for money:
+| ncmarch, sugarplum, trepak, reedflutes, flowers | Tchaikovsky, The Nutcracker Suite: March, Dance of the Sugar Plum Fairy, Trepak, Dance of the Reed Flutes, Waltz of the Flowers | DuPage Symphony Orchestra, live at Wentz Concert Hall, 12 December 2010 | Internet Archive, dso20101212 | CC BY-NC-ND 3.0 US |
+| newworld, largo | Dvořák, Symphony No. 9 "From the New World": Finale and Largo | DuPage Symphony Orchestra, live at Wentz Concert Hall, 12 February 2012 | Internet Archive, dso20120212 | CC BY-SA 3.0 US |
+| polonaise, raindrop, nocturne | Chopin, Polonaise Op. 53 "Heroic", Prelude Op. 28 No. 15 "Raindrop", Nocturne Op. 9 No. 2 | Musopen | Internet Archive, musopen-chopin | Public domain (CC0) |
+The CC BY-NC-ND recordings (cello, harp, flute and the Nutcracker) may be shared only unchanged, credited, and not for money:
 this app is free and keeps them as unaltered excerpts. The CC BY-SA ones are shared under the same
 licence. If you share the app, keep this section with it.
