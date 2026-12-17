@@ -7,6 +7,7 @@
      r:A,V          turn by A degrees while sounding, plus V degrees with the loudness
      t:ax,ay,vx,vy  shift (px)          s:ax,ay,vx,vy  grow (added to 1)
      w:deg,hz       a slow sway           b:sx,sy        scale at rest (for mouths that start shut)
+     x:px,hz,dx,dy  a bow stroke: to and fro by px along the direction (dx, dy)
    Idle motion (blink, breathe, wag) is CSS in index.html, keyed on the class names. */
 (function () {
   "use strict";
@@ -473,21 +474,32 @@
   A.harpsichord = upright({ c: "#3f6fa8", dark: "#264b78", panel: "#5a8bc4",
     trim: ln("M46 56h108v48h-108z", GOLD, 3) + e(56, 160, 4, 4, GOLD) + e(144, 160, 4, 4, GOLD) }).replace('fill="#fffdf3"', 'fill="#ffe7a3"');
 
-  // violin and cello: the bow saws across the strings while it plays
+  // Violin and cello. The violin is small, golden and held slanted, with a chin rest; the cello is
+  // big, dark and stands upright on its spike. While they play, the bow strokes along its own length
+  // across the strings, up-bow and down-bow (the "x" move below), instead of swinging.
   function fiddle(o) {
-    var W = o.w;
-    var body = "M100 " + o.top + "q-" + (W * .9) + " 0-" + (W * .9) + " 30q0 16 12 24q-" + (W * .3) + " 8-" + (W * .3) + " 30q0 36 " + (W * .9 + W * .3 - 12 + 12) + " 36" +
-               "q" + (W * .9 + W * .3) + " 0 " + (W * .9 + W * .3) + "-36q0-22-" + (W * .3) + "-30q12-8 12-24q0-30-" + (W * .9) + "-30z";
-    return svg(shadow(W + 10) + (o.pin ? ln("M100 176v12", "#6d6d7a", 5) : "") + (o.tilt ? '<g transform="rotate(' + o.tilt + ' 100 150)">' : "") + rig("t:0,-2,0,-5;r:0,3",
-      ln("M100 20V" + (o.top + 10), "#3b2a22", 10) + p("M92 20q0-16 10-16q10 0 8 10q-2 8-10 6z", "#3b2a22") + r(86, 12, 28, 6, 3, "#3b2a22") +
-      J("body", 100, 178, "", p(body, o.c) + p("M100 " + (o.top + 8) + "q-" + (W * .8) + " 0-" + (W * .8) + " 24q0 14 10 20q-" + (W * .28) + " 8-" + (W * .28) + " 28q0 30 " + (W * 1.08) + " 30z", o.cd, ' opacity=".28"') +
-        face(100, o.top + 34, o.eye) + ln("M" + (100 - W * .5) + " " + (o.top + 70) + "q-5 8 0 16M" + (100 + W * .5) + " " + (o.top + 70) + "q5 8 0 16", "#3b2a22", 3) +
-        r(86, o.top + 84, 28, 6, 2, "#3b2a22") + r(92, o.top + 96, 16, 12, 3, "#2b1d16") + (o.chin ? e(100 - W * .55, o.top + 100, 13, 7, "#2b1d16") : "")) +
-      ln("M96 22V" + (o.top + 6) + "M100 22V" + (o.top + 6) + "M104 22V" + (o.top + 6), "#f3e3c3", 1)) +
-      J("bow", 100, o.top + 78, "r:-6,0;t:0,0,-14,5;w:9,1.1", ln("M24 " + (o.top + 110) + "L178 " + (o.top + 50), "#8a5a36", 5) + ln("M27 " + (o.top + 114) + "L178 " + (o.top + 55), "#f5ead6", 2) + r(20, o.top + 104, 12, 10, 3, "#3b2a22")) + (o.tilt ? "</g>" : ""));
+    var W = o.w, T = o.top, B = o.bow, dx = B[2] - B[0], dy = B[3] - B[1], L = Math.sqrt(dx * dx + dy * dy);
+    var body = "M100 " + T + "q-" + (W * .9) + " 0-" + (W * .9) + " 30q0 16 12 24q-" + (W * .3) + " 8-" + (W * .3) + " 30q0 36 " + (W * 1.2) + " 36" +
+               "q" + (W * 1.2) + " 0 " + (W * 1.2) + "-36q0-22-" + (W * .3) + "-30q12-8 12-24q0-30-" + (W * .9) + "-30z";
+    var holes = ln("M" + (100 - W * .42) + " " + (T + 66) + "q-5 7 0 14q5 7 0 14M" + (100 + W * .42) + " " + (T + 66) + "q5 7 0 14q-5 7 0 14", o.edge, 2.6);
+    return svg(shadow(W + 12) + (o.pin ? ln("M100 " + (T + 112) + "V190", "#9aa3b0", 4) + e(100, 190, 3, 2, "#6d6d7a") : "") +
+      (o.tilt ? '<g transform="rotate(' + o.tilt + ' 100 140)">' : "") + rig("t:0,-2,0,-5;r:0,2",
+      ln("M100 " + (o.scroll + 8) + "V" + (T + 10), o.neck, o.neckW) + p("M" + (100 - 8) + " " + (o.scroll + 8) + "q0-16 10-16q10 0 8 10q-2 8-10 6z", o.neck) +
+      r(100 - 14, o.scroll + 2, 28, 5, 2.5, o.neck) + r(100 - 14, o.scroll + 12, 28, 5, 2.5, o.neck) +
+      J("body", 100, 178, "", p(body, o.edge) + '<g transform="translate(100 ' + (T + 36) + ') scale(.94) translate(-100 -' + (T + 36) + ')">' + p(body, o.c) + "</g>" +
+        p("M100 " + (T + 8) + "q-" + (W * .8) + " 0-" + (W * .8) + " 24q0 14 10 20q-" + (W * .28) + " 8-" + (W * .28) + " 28q0 30 " + (W * 1.08) + " 30z", o.cd, ' opacity=".3"') +
+        e(100 - W * .35, T + 20, W * .22, 7, "#fff", ' opacity=".25"') +
+        face(100, T + 32, o.eye) + holes + r(100 - W * .32, T + 86, W * .64, 5, 2, "#e8cf9a") + p("M" + (100 - 9) + " " + (T + 96) + "h18l-4 " + (W * .55) + "h-10z", o.neck) +
+        (o.chin ? e(100 - W * .62, T + 104, 14, 8, "#2b1d16") + e(100 - W * .62, T + 102, 10, 4, "#4a3428") : "")) +
+      [96.5, 99, 101, 103.5].map(function (x) { return ln("M" + x + " " + (o.scroll + 14) + "V" + (T + 4) + "M" + x + " " + (T + 58) + "V" + (T + 98), "#f3e3c3", .9); }).join("")) +   // the strings, not over the face
+      J("bow", B[0] + dx / 2, B[1] + dy / 2, "x:" + o.stroke[0] + "," + o.stroke[1] + "," + (dx / L).toFixed(3) + "," + (dy / L).toFixed(3),
+        ln("M" + B[0] + " " + B[1] + "L" + B[2] + " " + B[3], "#8a5a36", 4.5) + ln("M" + B[0] + " " + (B[1] + 4) + "L" + (B[2] - 2) + " " + (B[3] + 3), "#f5ead6", 1.8) +
+        r(B[0] - 7, B[1] - 4, 13, 11, 3, "#2b1d16") + e(B[0], B[1] + 1, 2.5, 2.5, "#e8e3d8")) + (o.tilt ? "</g>" : "")).replace("<svg ", '<svg overflow="visible" ');   // the bow may reach past the frame
   }
-  A.violin = fiddle({ w: 30, top: 76, c: "#e8893a", cd: "#8a3e10", eye: 5, tilt: -22, chin: 1 });
-  A.cello = fiddle({ w: 44, top: 60, c: "#a24a26", cd: "#5e2a10", eye: 6.5, pin: 1 });
+  A.violin = fiddle({ w: 27, top: 86, scroll: 30, c: "#f2a43a", cd: "#b0561a", edge: "#7a3510", neck: "#2b1d16", neckW: 8, eye: 4.8, tilt: -34, chin: 1,
+    bow: [42, 166, 184, 154], stroke: [26, .85] });
+  A.cello = fiddle({ w: 48, top: 52, scroll: 4, c: "#8c3a1a", cd: "#3f1606", edge: "#2e1206", neck: "#22150f", neckW: 11, eye: 6.5, pin: 1,
+    bow: [30, 140, 186, 132], stroke: [30, .6] });
 
   // the flute stands on its end, the face up by the mouth hole; it sways like a reed
   A.flute = svg(shadow(26) + rig("t:0,-3,0,-6;w:4,.8",
@@ -564,6 +576,10 @@
     for (var i = 0; i < parts.length; i++) {
       var q = parts[i], s = "", k = q.quick ? v : u;
       if (q.t) s += "translate(" + (a * q.t[0] + k * q.t[2]).toFixed(2) + "px," + (a * q.t[1] + k * q.t[3]).toFixed(2) + "px) ";
+      if (q.x) {                                           // a bow stroke: to and fro along (x[2], x[3]), steady in the middle, turning at the ends
+        var d = a * q.x[0] * (Math.asin(.96 * Math.sin(t * 6.283 * q.x[1])) / 1.287) * (.55 + .45 * u);
+        s += "translate(" + (d * q.x[2]).toFixed(2) + "px," + (d * q.x[3]).toFixed(2) + "px) ";
+      }
       if (q.r || q.w) s += "rotate(" + ((q.r ? a * q.r[0] + k * q.r[1] : 0) + (q.w ? a * q.w[0] * Math.sin(t * 6.283 * q.w[1]) : 0)).toFixed(2) + "deg) ";
       if (q.s || q.b) { var b = q.b || [1, 1], g = q.s || [0, 0, 0, 0]; s += "scale(" + (b[0] + a * g[0] + k * g[2]).toFixed(3) + "," + (b[1] + a * g[1] + k * g[3]).toFixed(3) + ")"; }
       q.el.style.transform = s;
