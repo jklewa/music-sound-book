@@ -180,7 +180,7 @@
     { text: "Now Chopin! Piano plays a proud, brave dance: ta-dum, ta-dum! [polonaise]", sky: "sky-stage", beat: .5,
       scene: STAGE, animals: [ { id: "polonaise", x: 50, y: 62, s: 52, d: 0 } ] },
     { text: "Pitter, patter. Piano plays the raindrops: drip, drip, drip, all day long. [raindrop]", sky: "sky-storm", beat: 1.1,
-      scene: prop("cloud", 20, 14, 22) + prop("cloud", 70, 10, 20) + hill(-20, 42, 80, 60, "#5f8a4a") + hill(45, 38, 85, 60, "#557f42") + ground("#4f773d") + '<i class="rain"></i>',
+      scene: prop("cloud", 20, 14, 22, "z-index:2") + prop("cloud", 70, 10, 20, "z-index:2") + hill(-20, 42, 80, 60, "#5f8a4a") + hill(45, 38, 85, 60, "#557f42") + ground("#4f773d") + '<i class="rain"></i>',
       animals: [ { id: "raindrop", x: 50, y: 62, s: 52, d: 0 } ] },
     { text: "The stars come out. Piano plays a dreamy night song. Goodnight! [nocturne]", sky: "sky-night", beat: 1.5, end: 1,
       scene: NIGHT_HILLS + prop("moon", 16, 16, 20) + prop("star", 60, 12, 6) + prop("star", 84, 22, 4) + prop("star", 40, 20, 4),
@@ -349,10 +349,17 @@
     }
     return now - lastAt < 250 || (id === lastId && now - endedAt < BREATH);
   }
+  // A button (or a touch that lands near one) takes you to its piece's page, then plays it there.
+  function playKey(id) {
+    var h = homePage[id];
+    if (h != null && h !== page) { if (refused(id) || Date.now() - lastAt < JUMP) return; show(h, h > page ? 1 : -1); }
+    speak(id);
+  }
   function speak(id) {
     var a = byId[id]; if (!a) return;
     var now = Date.now();
     if (refused(id)) return;
+    if (homePage[id] != null && homePage[id] !== page && !pageEls[page].querySelector('.animal[data-id="' + id + '"]')) return;
     streak = id === lastId && now - Math.max(endedAt, lastAt) < RESET ? streak + 1 : 0;
     lastAt = now; lastId = id;
     initAudio(); wake(); stop();
@@ -585,11 +592,7 @@
     k.style.cssText = "--c:" + col[0] + ";--cd:" + col[1];
     var s = el("span"); s.innerHTML = keyPic(a.id); k.appendChild(s);
     s.style.background = BEHIND[a.id] || SCENE[book.id];
-    press(k, function () {                                // a button takes you to its instrument's page, then plays
-      var h = homePage[a.id];
-      if (h != null && h !== page) { if (refused(a.id) || Date.now() - lastAt < JUMP) return; show(h, h > page ? 1 : -1); }
-      speak(a.id);
-    });
+    press(k, function () { playKey(a.id); });
     $("keys").appendChild(k);
     keys[a.id] = k;
   });
@@ -677,7 +680,7 @@
     if (!book || document.body.classList.contains("shelf") || (target.closest && target.closest(".animal, .key, .turn, #books"))) return;
     var hit = null;
     if ($("stage").contains(target)) hit = nearest(pageEls[page].querySelectorAll(".animal, [data-far]"), x, y, $("stage").clientHeight * .14);
-    else if ($("module").contains(target)) hit = nearest($("keys").children, x, y, 60);
+    else if ($("module").contains(target)) { hit = nearest($("keys").children, x, y, 60); if (hit) { playKey(hit.getAttribute("data-id")); return; } }
     if (hit) speak(hit.classList.contains("animal") ? voice(hit.getAttribute("data-id")) : hit.getAttribute("data-id") || hit.getAttribute("data-far"));
   }
   if (window.PointerEvent) document.addEventListener("pointerdown", function (e) { touched(e.target, e.clientX, e.clientY); });
