@@ -5,7 +5,7 @@
    new version without anyone editing this line. */
 var V = "musicbook-dev";
 var FILES = ["./", "index.html", "art.js", "book.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"]
-  .concat(["waltz", "spring", "celloprelude", "morning", "march", "harp", "mountainking", "italian", "fifth", "menuetto", "moonlight", "egmont", "eroica3", "eroica", "figaro", "sonata", "magicflute", "symphony40", "nachtmusik", "goodnight", "summer", "storm", "autumn", "winter", "fireside"].map(function (a) { return "sounds/" + a + ".mp3"; }));
+  .concat(["waltz", "spring", "celloprelude", "morning", "march", "harp", "mountainking", "italian", "fifth", "menuetto", "moonlight", "egmont", "eroica3", "eroica", "figaro", "sonata", "fluteconcerto", "symphony40", "nachtmusik", "goodnight", "summer", "storm", "autumn", "winter", "fireside"].map(function (a) { return "sounds/" + a + ".mp3"; }));
 self.addEventListener("install", function (e) {
   // cache: "reload" skips the browser's own cache, which could hand back last version's files
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));

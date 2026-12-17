@@ -25,7 +25,7 @@
     { id: "eroica",       name: "Symphony No. 3, Finale",      says: "Hooray!",             c: "#ff6b5e", cd: "#c9382c", g: 0.83 },
     { id: "figaro",       name: "The Marriage of Figaro",      says: "Figaro",              c: "#7cc8f5", cd: "#3f95c9" },
     { id: "sonata",       name: "Sonata in C",                 says: "Sonata in C",         c: "#c9b8f0", cd: "#9379c9", g: 2.07 },
-    { id: "magicflute",   name: "The Magic Flute",             says: "The Magic Flute",     c: "#ffe27a", cd: "#d9b23a", g: 0.65 },
+    { id: "fluteconcerto",   name: "Flute Concerto No. 2",             says: "Flute Concerto",     c: "#ffe27a", cd: "#d9b23a", g: 1.51 },
     { id: "symphony40",   name: "Symphony No. 40",             says: "Symphony No. 40",     c: "#f2b27a", cd: "#c98344" },
     { id: "nachtmusik",   name: "A Little Night Music",        says: "A Little Night Music", c: "#5f73c9", cd: "#3a4b96", g: 1.32 },
     { id: "goodnight",    name: "String Quartet in C",         says: "Goodnight Song",      c: "#8fa0e0", cd: "#5a6bb0", g: 1.82 },
@@ -113,8 +113,8 @@
       animals: [ { id: "figaro", x: 54, y: 60, s: 56, d: 0 } ] },
     { text: "Piano plays a sonata: tinkle, tinkle, up and down the keys. [sonata]", sky: "room", beat: .7,
       scene: ROOM, animals: [ { id: "sonata", x: 60, y: 62, s: 52, d: 0, z: 4 } ] },
-    { text: "Flute plays music from a story about a magic flute. Abracadabra! [magicflute]", sky: "sky-night", beat: .5,
-      scene: NIGHT_HILLS + prop("moon", 82, 16, 20) + prop("star", 18, 14, 6) + prop("star", 52, 10, 4), animals: [ { id: "magicflute", x: 48, y: 60, s: 58, d: 0 } ] },
+    { text: "Flute plays a happy, twirly tune, high and bright. Tweedle-dee! [fluteconcerto]", sky: "sky-day", beat: .5,
+      scene: prop("sun", 84, 14, 20) + prop("cloud", 26, 12, 16) + DAY_HILLS + prop("tree", 12, 40, 36) + prop("tulip", 86, 90, 9) + prop("daisy", 70, 92, 8), animals: [ { id: "fluteconcerto", x: 48, y: 60, s: 58, d: 0 } ] },
     { text: "Violin plays quick, quick, quick, and Cello helps. [symphony40]", sky: "sky-stage", beat: .45,
       scene: STAGE + prop("stand", 50, 70, 22), animals: [ { id: "symphony40", x: 28, y: 62, s: 46, d: 0 }, { id: "symphony40", pic: "cello", x: 74, y: 60, s: 50, d: .4 } ] },
     { text: "At night, Cello plays a little night music for the stars. [nachtmusik]", sky: "sky-night", beat: .6,
@@ -154,7 +154,7 @@
     { id: "beethoven", title: "Beethoven", kind: "Music", cover: ["drum", "piano", "trumpet"], sky: "sky-stage", module: ["#3a3145", "#241d2c", "#17121d"], pages: BEETHOVEN_PAGES, grid: [2, 3], flow: "column",
       keys: ["fifth", "menuetto", "moonlight", "egmont", "eroica3", "eroica"] },
     { id: "mozart", title: "Mozart", kind: "Music", cover: ["violin", "piano", "flute"], sky: "sky-day", module: ["#c8443c", "#952d27", "#5e1b17"], pages: MOZART_PAGES, grid: [2, 3], flow: "column",
-      keys: ["figaro", "sonata", "magicflute", "symphony40", "nachtmusik", "goodnight"] },
+      keys: ["figaro", "sonata", "fluteconcerto", "symphony40", "nachtmusik", "goodnight"] },
     { id: "seasons", title: "The Four Seasons", kind: "Music by Vivaldi", cover: ["s_spring", "violin", "s_winter"], sky: "sky-day", module: ["#5aa9a0", "#3a7d75", "#24514c"], pages: SEASON_PAGES, grid: [2, 3], flow: "column",
       keys: ["spring", "summer", "storm", "autumn", "winter", "fireside"],
       icons: { spring: "s_spring", summer: "s_summer", storm: "s_storm", autumn: "s_autumn", winter: "s_winter", fireside: "s_fireside" } }
@@ -165,7 +165,7 @@
       MEADOW = "linear-gradient(#7cc8ff 0, #b5e2ff 60%, #74c455 60%, #5fb043 100%)", NIGHT = "linear-gradient(#1c245c 0, #33407f 62%, #1f5a4a 62%)",
       DUSK = "linear-gradient(#4f66b8 0, #7f97d8 62%, #c3d3ee 62%)", HEARTH = "linear-gradient(#3a241c, #2b1a14)", VELVET = "radial-gradient(#8e3a7a, #4a1d4f)";
   var SCENE = { meet: VELVET, beethoven: VELVET, mozart: CREAM, seasons: SKY };
-  var BEHIND = { moonlight: NIGHT, nachtmusik: NIGHT, goodnight: NIGHT, harp: NIGHT, magicflute: NIGHT, eroica3: MEADOW, spring: MEADOW, figaro: MEADOW, morning: "linear-gradient(#ffb347, #ffe08a)",
+  var BEHIND = { moonlight: NIGHT, nachtmusik: NIGHT, goodnight: NIGHT, harp: NIGHT, fluteconcerto: MEADOW, eroica3: MEADOW, spring: MEADOW, figaro: MEADOW, morning: "linear-gradient(#ffb347, #ffe08a)",
     summer: "linear-gradient(#ffd98a, #ffc46b)", storm: STORM, autumn: FALL, winter: DUSK, fireside: HEARTH, menuetto: CREAM, sonata: CREAM };
 
   function $(id) { return document.getElementById(id); }

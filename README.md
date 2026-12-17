@@ -12,7 +12,7 @@ Four books:
 |---|---|
 | Meet the Instruments | Piano, Violin, Cello, Flute, Trumpet, Harp, Drum, then the whole orchestra |
 | Beethoven | Symphony No. 5, Minuet in G, Moonlight Sonata, Egmont, Symphony No. 3 (Scherzo and Finale) |
-| Mozart | Figaro, Sonata in C, The Magic Flute, Symphony No. 40, A Little Night Music, a goodnight string quartet |
+| Mozart | Figaro, Sonata in C, Flute Concerto No. 2, Symphony No. 40, A Little Night Music, a goodnight string quartet |
 | The Four Seasons (Vivaldi) | Spring, Summer, a summer storm, Autumn, Winter, by the fire |
 
 Each page's words name the instrument and the piece; a small picture in the sentence shows which
@@ -88,11 +88,11 @@ Every clip is a real performance: about 20 seconds cut from a recording, left ex
 | eroica3, eroica | Beethoven, Symphony No. 3 "Eroica", Scherzo and the end of the Finale | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 | figaro | Mozart, The Marriage of Figaro, overture | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 | sonata | Mozart, Sonata in C, K. 545, first movement | Musopen | Internet Archive | Public domain |
-| magicflute | Mozart, The Magic Flute, overture | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| fluteconcerto | Mozart, Flute Concerto No. 2, K. 314, first movement (the flute's first solo) | Gardner Chamber Orchestra (Isabella Stewart Gardner Museum) | Free Music Archive | CC BY-NC-ND 3.0 |
 | symphony40 | Mozart, Symphony No. 40, first movement | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 | nachtmusik | Mozart, Eine kleine Nachtmusik, first movement | Advent Chamber Orchestra | Free Music Archive | CC BY-SA 3.0 |
 | goodnight | Mozart, String Quartet No. 19 in C, K. 465, Andante cantabile | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 
-The CC BY-NC-ND recordings (cello and harp) may be shared only unchanged, credited, and not for money:
+The CC BY-NC-ND recordings (cello, harp and flute) may be shared only unchanged, credited, and not for money:
 this app is free and keeps them as unaltered excerpts. The CC BY-SA ones are shared under the same
 licence. If you share the app, keep this section with it.
