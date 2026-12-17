@@ -234,16 +234,24 @@
     ctx.decodeAudioData(data, function (buf) {            // callback form: Safari before 14.1 has no promise form
       delete loading[id];
       buffers[id] = buf; env[id] = envelope(buf);
-      if (wanted === id) { wanted = null; start(id, 1); }
-    }, function () { delete loading[id]; });
+      // pressed while it was still loading: play it now, with its acting, if it is still wanted
+      if (wanted === id) { wanted = null; lastAt = 0; lastId = null; speak(id); }
+    }, function () { failed(id); });
   }
   function load(id) {
     if (inline && inline[id]) { decode(id, b64ToBuffer(inline[id])); return; }
     var x = new XMLHttpRequest();
     x.open("GET", "sounds/" + id + ".mp3");
     x.responseType = "arraybuffer";
-    x.onload = function () { if (x.status === 200 || x.status === 0) decode(id, x.response); };
+    x.timeout = 30000;
+    x.onload = function () { if (x.status === 200 || x.status === 0) decode(id, x.response); else failed(id); };
+    x.onerror = x.ontimeout = function () { failed(id); };
     x.send();
+  }
+  // could not load or decode: stop waiting for it (a later press tries again)
+  function failed(id) {
+    delete loading[id];
+    if (wanted === id) { wanted = null; quiet(id); }
   }
   function initAudio() {
     if (!AC || ctx) return;
@@ -306,8 +314,14 @@
     acts.push({ node: node, id: id, parts: ART.rigOf(node), a: 0, v: 0, u: 0, t0: Date.now() });
     if (!raf) { lastTick = Date.now(); raf = requestAnimationFrame(tick); }
   }
+  var heardAt = 0, heardTime = -1;
   function tick() {
     var now = Date.now(), dt = Math.min(.1, (now - lastTick) / 1000); lastTick = now;
+    if (playing) {                                        // the music must be moving: if the iPad paused it, or it ran past its end, stop
+      if (ctx.currentTime !== heardTime) { heardTime = ctx.currentTime; heardAt = now; }
+      else if (now - heardAt > 1200) { wake(); stop(); }
+      if (playing && ctx.currentTime - playing.at > playing.src.buffer.duration + .5) stop();
+    } else heardAt = now;
     for (var i = acts.length - 1; i >= 0; i--) {
       var m = acts[i], live = (playing && playing.id === m.id) || wanted === m.id, t = (now - m.t0) / 1000, tv = 0;
       if (live && playing && env[m.id]) tv = env[m.id][Math.floor((ctx.currentTime - playing.at) * 60)] || 0;
@@ -332,6 +346,7 @@
   var bubbleTimer = 0, lastAt = 0, lastId = null, endedAt = 0, streak = 0;
   var HOLD = 500, BREATH = 400, RESET = 6000;
   var JUMP = 1000;                                       // a button that turns the page waits a second after the last piece started
+  var WAIT = 6000;                                       // how long a pressed piece that is still loading may keep everyone acting
   // On a story page where someone has borrowed a sound (the rooster who moos), pressing them plays that sound.
   function voice(id) {
     var as = PAGES[page] && PAGES[page].as;
@@ -365,7 +380,11 @@
     initAudio(); wake(); stop();
     wanted = null;
     if (ctx && buffers[id]) start(id, Math.max(.5, 1 - streak * .12));
-    else { wanted = id; setTimeout(function () { if (!playing || playing.id !== id) quiet(id); }, 1600); }   // no sound (yet): still act it out
+    else {                                               // not loaded yet: act it out while it loads, for a few seconds at most
+      wanted = id;
+      if (ctx && !loading[id]) { loading[id] = 1; load(id); }
+      setTimeout(function () { if (wanted === id) { wanted = null; quiet(id); } }, WAIT);
+    }
 
     if (!keys[id]) return;
     keys[id].classList.add("on"); act(keys[id], id);
