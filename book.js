@@ -99,7 +99,7 @@
       animals: [ { id: "moonlight", x: 42, y: 64, s: 52, d: 0 } ] },
     { text: "Trumpet stands up tall and plays a big, brave tune! [egmont]", sky: "sky-stage", beat: .6,
       scene: STAGE, animals: [ { id: "egmont", x: 50, y: 60, s: 56, d: 0 } ] },
-    { text: "Flute dances round and round the meadow. Faster, faster! [eroica3]", sky: "sky-day", beat: .4,
+    { text: "Violin dances round and round the meadow. Faster, faster! [eroica3]", sky: "sky-day", beat: .4,
       scene: prop("sun", 14, 14, 20) + prop("cloud", 62, 12, 16) + DAY_HILLS + prop("tree", 88, 40, 40) + prop("daisy", 20, 90, 9) + prop("flower", 70, 92, 9),
       animals: [ { id: "eroica3", x: 50, y: 60, s: 58, d: 0 } ] },
     { text: "Everybody plays together, as big and happy as can be. Hooray! [eroica]", sky: "sky-stage", beat: .7, end: 1,

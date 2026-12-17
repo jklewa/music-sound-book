@@ -534,7 +534,7 @@
 
   // the music buttons' pictures: each piece shows the instrument that plays it on its page
   var PLAYS = { waltz: "piano", spring: "violin", celloprelude: "cello", morning: "flute", march: "trumpet", harp: "harp", mountainking: "drum",
-    fifth: "drum", menuetto: "piano", moonlight: "piano", egmont: "trumpet", eroica3: "flute",
+    fifth: "drum", menuetto: "piano", moonlight: "piano", egmont: "trumpet", eroica3: "violin",
     figaro: "violin", sonata: "piano", fluteconcerto: "flute", symphony40: "violin", nachtmusik: "cello", goodnight: "cello",
     summer: "violin", storm: "violin", autumn: "violin", winter: "violin", fireside: "violin" };
   for (var k in PLAYS) A[k] = A[PLAYS[k]];
