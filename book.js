@@ -270,8 +270,32 @@
     });
   }
   // Safari only lets sound start from inside a touch, and suspends it again after a phone call or a
-  // switch of apps, so every touch wakes it.
-  function wake() { if (ctx && ctx.state !== "running" && ctx.resume) ctx.resume(); }
+  // switch of apps, so every touch wakes it. Coming back to the app it can also hand back sound that is
+  // "interrupted", closed, or running with a clock that never moves, and then waking it does nothing:
+  // the app would stay silent until it was closed and reopened. So sound found in any of those states
+  // is replaced by a fresh one (the recordings already loaded are kept and work in the new one).
+  var broken = false;
+  function rebuild() {
+    var old = ctx;
+    if (playing) { var p = playing; playing = null; try { p.src.onended = null; } catch (e) {} quiet(p.id); }
+    try { ctx = new AC(); } catch (e) { return; }
+    broken = false;
+    try { if (old && old.state !== "closed" && old.close) old.close(); } catch (e) {}
+  }
+  function ensure() { if (ctx && (broken || ctx.state === "closed" || ctx.state === "interrupted")) rebuild(); }
+  function wake() {
+    if (!ctx) return;
+    ensure();
+    if (ctx.state !== "running" && ctx.resume) { try { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  }
+  // back from the background: if the sound is not running, or its clock is stuck, replace it at the next touch
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden || !ctx) return;
+    if (ctx.state !== "running") { broken = true; return; }
+    var c = ctx, t0 = c.currentTime;
+    setTimeout(function () { if (ctx === c && c.currentTime === t0) broken = true; }, 500);
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted && ctx) broken = true; });
 
   function stop() {
     if (!playing) return;
@@ -283,7 +307,11 @@
     quiet(p.id);
   }
   // Each clip is an untouched excerpt of its recording: it is levelled (g) and eased in and out here.
-  function start(id, vol) {
+  function start(id, vol, again) {
+    try { begin(id, vol); }
+    catch (e) { if (again) return; broken = true; rebuild(); start(id, vol, true); }
+  }
+  function begin(id, vol) {
     var src = ctx.createBufferSource(), gain = ctx.createGain(), t = ctx.currentTime, len = buffers[id].duration;
     vol *= byId[id].g || 1;
     src.buffer = buffers[id]; src.connect(gain); gain.connect(ctx.destination);
@@ -319,7 +347,7 @@
     var now = Date.now(), dt = Math.min(.1, (now - lastTick) / 1000); lastTick = now;
     if (playing) {                                        // the music must be moving: if the iPad paused it, or it ran past its end, stop
       if (ctx.currentTime !== heardTime) { heardTime = ctx.currentTime; heardAt = now; }
-      else if (now - heardAt > 1200) { wake(); stop(); }
+      else if (now - heardAt > 1200) { broken = true; stop(); }
       if (playing && ctx.currentTime - playing.at > playing.src.buffer.duration + .5) stop();
     } else heardAt = now;
     for (var i = acts.length - 1; i >= 0; i--) {
@@ -377,7 +405,7 @@
     if (homePage[id] != null && homePage[id] !== page && !pageEls[page].querySelector('.animal[data-id="' + id + '"]')) return;
     streak = id === lastId && now - Math.max(endedAt, lastAt) < RESET ? streak + 1 : 0;
     lastAt = now; lastId = id;
-    initAudio(); wake(); stop();
+    initAudio(); wake(); stop(); ensure();
     wanted = null;
     if (ctx && buffers[id]) start(id, Math.max(.5, 1 - streak * .12));
     else {                                               // not loaded yet: act it out while it loads, for a few seconds at most
@@ -736,7 +764,7 @@
       reloading = true; location.reload();
     });
     navigator.serviceWorker.register("sw.js").then(function (reg) {
-      function check() { if (navigator.onLine !== false) reg.update().catch(function () {}); }
+      function check() { if (reg && navigator.onLine !== false) reg.update().catch(function () {}); }
       document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
       window.addEventListener("online", check);
       check();
