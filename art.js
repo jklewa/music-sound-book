@@ -557,7 +557,7 @@
     J("stick b", 140, 20, "r:-6,0;w:-14,2", ln("M140 20l-10 50", "#8a5a36", 5) + e(129, 72, 9, 9, "#ff6b5e"))));
 
   // the music buttons' pictures: each piece shows the instrument that plays it on its page
-  var PLAYS = { waltz: "piano", spring: "violin", celloprelude: "cello", morning: "flute", march: "trumpet", harp: "harp", mountainking: "drum",
+  var PLAYS = { waltz: "piano", spring: "violin", celloprelude: "cello", morning: "flute", festival: "trumpet", harp: "harp", mountainking: "drum",
     fifth: "violin", menuetto: "piano", moonlight: "piano", egmont: "trumpet", eroica3: "violin",
     figaro: "violin", sonata: "piano", fluteconcerto: "flute", symphony40: "violin", nachtmusik: "violin", goodnight: "cello",
     summer: "violin", storm: "violin", autumn: "violin", winter: "violin", fireside: "violin",

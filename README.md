@@ -78,14 +78,14 @@ Every clip is a real performance: about 20 seconds cut from a recording, left ex
 | spring, summer, storm, autumn, winter, fireside | Vivaldi, The Four Seasons (Spring I, Summer I and III, Autumn I, Winter I and II) | John Harrison, violin, with the Wichita State University Chamber Players | Free Music Archive | CC BY-SA 3.0 |
 | celloprelude | Bach, Cello Suite No. 3, BWV 1009, Prelude | Colin Carr, cello (Isabella Stewart Gardner Museum) | Free Music Archive | CC BY-NC-ND 3.0 US |
 | morning | Grieg, Peer Gynt: Morning Mood | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
-| march | Tchaikovsky, Symphony No. 6, third movement (the march) | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| festival | Rimsky-Korsakov, Russian Easter Festival Overture (the brass fanfare) | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 | harp | Bach, Italian Concerto, BWV 971, Andante | Catrin Finch, harp (Isabella Stewart Gardner Museum) | Free Music Archive | CC BY-NC-ND 3.0 |
 | mountainking | Grieg, Peer Gynt: In the Hall of the Mountain King | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 | italian | Mendelssohn, Symphony No. 4 "Italian", first movement | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 | fifth | Beethoven, Symphony No. 5, first movement | Musopen | Internet Archive, SymphonyNo.5 | Public domain |
 | menuetto | Beethoven, Sonata No. 20, Op. 49 No. 2, Tempo di menuetto | Daniel Veesey, piano | Internet Archive | Public domain |
 | moonlight | Beethoven, Moonlight Sonata, third movement | Paul Pitman, piano (Musopen) | Internet Archive | Public domain |
-| egmont | Beethoven, Egmont Overture (ending) | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
+| egmont | Beethoven, Egmont Overture (the brass passage about a minute in) | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 | eroica3, eroica | Beethoven, Symphony No. 3 "Eroica", Scherzo and the end of the Finale | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 | figaro | Mozart, The Marriage of Figaro, overture | Musopen | Internet Archive, MusopenCollectionAsFlac | Public domain |
 | sonata | Mozart, Sonata in C, K. 545, first movement | Musopen | Internet Archive | Public domain |
